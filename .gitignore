@@ -1,0 +1,6 @@
+node_modules/
+dist/
+app/demo/
+show/media/
+show/backups/
+show/logs/
