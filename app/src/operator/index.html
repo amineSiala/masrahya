@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; media-src 'self' file:"
+    />
+    <title>Régie</title>
+    <link rel="stylesheet" href="operator.css" />
+  </head>
+  <body>
+    <header id="topbar">
+      <button id="btn-home" class="ghost"></button>
+      <div id="title"></div>
+      <div class="spacer"></div>
+      <span id="missing" class="chip warn" hidden></span>
+      <span id="output-status" class="chip"></span>
+      <button id="btn-output" class="ghost"></button>
+    </header>
+
+    <main id="body">
+      <section id="left">
+        <div id="view-home" class="view">
+          <div id="scene-list"></div>
+        </div>
+        <div id="view-scene" class="view" hidden>
+          <div id="prochain">
+            <div class="p-label" id="p-label"></div>
+            <div class="p-head"><span id="p-num"></span><span id="p-note"></span></div>
+            <div class="p-top" id="p-top"></div>
+            <button id="btn-lancer"></button>
+          </div>
+          <div id="cue-grid"></div>
+        </div>
+      </section>
+
+      <aside id="right">
+        <div id="preview"><span id="preview-text"></span></div>
+        <h2 id="encours-title"></h2>
+        <ul id="encours"></ul>
+      </aside>
+    </main>
+
+    <footer id="bottombar">
+      <button id="btn-stop"></button>
+      <button id="btn-noir"></button>
+      <label class="volume">
+        <span id="vol-label"></span>
+        <input type="range" id="vol" min="0" max="100" step="1" />
+        <span id="vol-value"></span>
+      </label>
+      <div class="spacer"></div>
+      <button id="btn-next-scene" class="ghost"></button>
+    </footer>
+
+    <div id="toasts"></div>
+
+    <div id="modal" hidden>
+      <div class="modal-box">
+        <p id="quit-question"></p>
+        <div class="modal-buttons">
+          <button id="quit-no"></button>
+          <button id="quit-yes" class="danger"></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../shared/fr.js"></script>
+    <script src="operator.js"></script>
+  </body>
+</html>

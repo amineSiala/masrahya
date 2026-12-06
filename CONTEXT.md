@@ -237,6 +237,21 @@ masrahiya/
 - Images are shown whole (black bars if the ratio differs); a "Remplir l'écran" option is in the settings.
 - Master volume in the Régie; the audio output and projector screen are chosen in Réglages.
 
+### Defaults added while building M1 (6 Dec 2026)
+
+- **LANCER never opens the next scene while a countdown is running** (same for "Scène suivante →"). Opening a scene cancels pending actions; this protects scene 11 cue 9 (flash + explosion at +2.5 s) from a nervous second click.
+- LANCER's 1 s guard also counts scene openings, so a double-tap never opens a scene *and* fires its cue 1.
+- In the scene list, clicking the scene that is already open just goes back to it; it never reopens it (that would stop the kept sounds).
+- After any click that changes the Régie screen, clicks are ignored for 0.5 s, so a double-click on a scene can't fire a cue.
+- No key fires anything except Esc (STOP) and Ctrl+E (edit mode); buttons never take keyboard focus. NOIR ignores a second click within 0.4 s.
+- Opening a scene: the old scene image fades to black, then the new one fades in (each over the stop fade, 1 s). NOIR fades in/out in 0.5 s.
+- A picture shown at 0 s by a cue crossfades directly over the previous picture (no dip to the scene image). The "same file stays untouched" rule applies to images and black; a video always restarts from the beginning.
+- A video that ends "to black" leaves a black picture, kept if the video was kept.
+- Files are found by name anywhere under `show/` (a sound dropped in `media/images/` still works), with any supported extension. New files are picked up while the app runs.
+- The Projecteur window stays always on top on the external screen (above the Windows taskbar). When a screen is plugged in, the output moves there by itself; when it is unplugged, it becomes a small test window so it never covers the Régie. "Projecteur ⟳" forces it back.
+- `lancer.bat` starts Electron directly and closes its console window, so closing a console can't kill the show.
+- The final music of scene 12–13 (kept) plays through the noir and the bows until STOP: no extra cue was invented.
+
 ## 14. Open points
 
 - **Who runs the Régie during performances?** (Amine is on stage.)

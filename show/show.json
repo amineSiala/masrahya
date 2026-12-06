@@ -1,0 +1,841 @@
+{
+  "version": 1,
+  "title": "La Paix de Bibi",
+  "settings": {
+    "stopFadeSec": 1,
+    "imageFit": "contain",
+    "masterVolume": 1,
+    "audioOutputDeviceId": "default",
+    "outputDisplayId": null
+  },
+  "scenes": [
+    {
+      "id": "sc-0",
+      "label": "0",
+      "name": "Accueil",
+      "image": "media/images/s00-titre.jpg",
+      "autoStartFirstCue": false,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-0-1",
+          "note": "accueil",
+          "trigger": "(idée) entrée du public",
+          "actions": [
+            {
+              "id": "ac-0-1a",
+              "type": "sound",
+              "file": "media/sounds/musique-accueil.mp3",
+              "loop": true,
+              "volume": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-1",
+      "label": "1",
+      "name": "La maison",
+      "image": "media/images/s01-maison.jpg",
+      "autoStartFirstCue": false,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-1-1",
+          "note": "drone",
+          "trigger": "la lumière monte (début de scène)",
+          "actions": [
+            {
+              "id": "ac-1-1a",
+              "type": "sound",
+              "file": "media/sounds/drone-lointain.mp3",
+              "loop": true,
+              "keep": true,
+              "volume": 0.4,
+              "fadeInSec": 3
+            }
+          ]
+        },
+        {
+          "id": "cu-1-2",
+          "note": "Qassam",
+          "trigger": "(idée) Om-Qassam prend la photo de Qassam",
+          "actions": [
+            {
+              "id": "ac-1-2a",
+              "type": "image",
+              "file": "media/images/s01-qassam.jpg",
+              "fadeInSec": 2
+            }
+          ]
+        },
+        {
+          "id": "cu-1-3",
+          "note": "toc toc",
+          "trigger": "après « …je n'ai rien à lui donner. Rien. » (larmes)",
+          "actions": [
+            {
+              "id": "ac-1-3a",
+              "type": "sound",
+              "file": "media/sounds/toc-toc.wav"
+            }
+          ]
+        },
+        {
+          "id": "cu-1-4",
+          "note": "radio",
+          "trigger": "Leila allume la radio",
+          "actions": [
+            {
+              "id": "ac-1-4a",
+              "type": "sound",
+              "file": "media/sounds/radio-gresillement.wav"
+            },
+            {
+              "id": "ac-1-4b",
+              "type": "sound",
+              "file": "media/sounds/bip-long.wav",
+              "delaySec": 2
+            },
+            {
+              "id": "ac-1-4c",
+              "type": "sound",
+              "file": "media/sounds/annonce-speciale.mp3",
+              "delaySec": 4
+            }
+          ]
+        },
+        {
+          "id": "cu-1-5",
+          "note": "noir",
+          "trigger": "après « Restez à l'écoute. » (personne ne bouge)",
+          "actions": [
+            {
+              "id": "ac-1-5a",
+              "type": "stopKept",
+              "target": "all",
+              "fadeSec": 2
+            },
+            {
+              "id": "ac-1-5b",
+              "type": "fadeToBlack",
+              "fadeSec": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-2",
+      "label": "2",
+      "name": "Le discours",
+      "image": "media/images/s02-salle-de-presse.jpg",
+      "autoStartFirstCue": false,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-2-1",
+          "note": "noir",
+          "trigger": "il ajuste sa cravate face à la caméra éteinte",
+          "actions": [
+            {
+              "id": "ac-2-1a",
+              "type": "fadeToBlack",
+              "fadeSec": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-3",
+      "label": "3",
+      "name": "La descente",
+      "image": "media/images/s03-maison-palestinienne.jpg",
+      "autoStartFirstCue": true,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-3-1",
+          "note": "hélico + drones",
+          "trigger": "ouverture de la scène (Auto)",
+          "actions": [
+            {
+              "id": "ac-3-1a",
+              "type": "sound",
+              "file": "media/sounds/helicoptere.mp3",
+              "delaySec": 10,
+              "loop": true,
+              "keep": true,
+              "volume": 0.8
+            },
+            {
+              "id": "ac-3-1b",
+              "type": "sound",
+              "file": "media/sounds/drones.mp3",
+              "delaySec": 10,
+              "loop": true,
+              "keep": true,
+              "volume": 0.6
+            },
+            {
+              "id": "ac-3-1c",
+              "type": "sound",
+              "file": "media/sounds/humvee-soldats.mp3",
+              "delaySec": 25
+            }
+          ]
+        },
+        {
+          "id": "cu-3-2",
+          "note": "porte",
+          "trigger": "Le père : « Restez près de moi ! »",
+          "actions": [
+            {
+              "id": "ac-3-2a",
+              "type": "sound",
+              "file": "media/sounds/porte-cassee.wav",
+              "volume": 1
+            }
+          ]
+        },
+        {
+          "id": "cu-3-3",
+          "note": "fin",
+          "trigger": "les soldats ont emmené Leila, la lumière baisse",
+          "actions": [
+            {
+              "id": "ac-3-3a",
+              "type": "stopKept",
+              "target": "all",
+              "fadeSec": 6
+            },
+            {
+              "id": "ac-3-3b",
+              "type": "fadeToBlack",
+              "fadeSec": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-4",
+      "label": "4",
+      "name": "La chaise",
+      "image": "media/images/s04-cellule.jpg",
+      "autoStartFirstCue": false,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-4-1",
+          "note": "néon",
+          "trigger": "(idée) début de scène",
+          "actions": [
+            {
+              "id": "ac-4-1a",
+              "type": "sound",
+              "file": "media/sounds/neon.mp3",
+              "loop": true,
+              "keep": true,
+              "volume": 0.25
+            }
+          ]
+        },
+        {
+          "id": "cu-4-2",
+          "note": "fin",
+          "trigger": "(idée) Leila : « Très bien… Zev. »",
+          "actions": [
+            {
+              "id": "ac-4-2a",
+              "type": "stopKept",
+              "target": "all",
+              "fadeSec": 3
+            },
+            {
+              "id": "ac-4-2b",
+              "type": "fadeToBlack",
+              "fadeSec": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-5",
+      "label": "5",
+      "name": "L'attente",
+      "image": "media/images/s05-maison-nuit.jpg",
+      "autoStartFirstCue": false,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-5-1",
+          "note": "nuit",
+          "trigger": "(idée) début de scène",
+          "actions": [
+            {
+              "id": "ac-5-1a",
+              "type": "sound",
+              "file": "media/sounds/nuit.mp3",
+              "loop": true,
+              "keep": true,
+              "volume": 0.3
+            }
+          ]
+        },
+        {
+          "id": "cu-5-2",
+          "note": "talkie",
+          "trigger": "Ezzedine craque, elle le serre contre elle (après « Ne te cache pas. Pas devant moi. »)",
+          "actions": [
+            {
+              "id": "ac-5-2a",
+              "type": "sound",
+              "file": "media/sounds/talkie-gresillement.wav"
+            },
+            {
+              "id": "ac-5-2b",
+              "type": "sound",
+              "file": "media/sounds/voix-talkie-abou-qassam.mp3",
+              "delaySec": 1.5
+            }
+          ]
+        },
+        {
+          "id": "cu-5-3",
+          "note": "fin",
+          "trigger": "(idée) Ezzedine : « Je te le promets »",
+          "actions": [
+            {
+              "id": "ac-5-3a",
+              "type": "stopKept",
+              "target": "all",
+              "fadeSec": 3
+            },
+            {
+              "id": "ac-5-3b",
+              "type": "fadeToBlack",
+              "fadeSec": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-6",
+      "label": "6",
+      "name": "Chez Zev",
+      "image": "media/images/s06-appartement.jpg",
+      "autoStartFirstCue": false,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-6-1",
+          "note": "musique",
+          "trigger": "(idée) début de scène",
+          "actions": [
+            {
+              "id": "ac-6-1a",
+              "type": "sound",
+              "file": "media/sounds/musique-appartement.mp3",
+              "loop": true,
+              "keep": true,
+              "volume": 0.3
+            }
+          ]
+        },
+        {
+          "id": "cu-6-2",
+          "note": "fin",
+          "trigger": "(idée) Zev lui prend doucement la main",
+          "actions": [
+            {
+              "id": "ac-6-2a",
+              "type": "stopKept",
+              "target": "all",
+              "fadeSec": 3
+            },
+            {
+              "id": "ac-6-2b",
+              "type": "fadeToBlack",
+              "fadeSec": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-7",
+      "label": "7",
+      "name": "Le dîner",
+      "image": "media/images/s07-salle-a-manger.jpg",
+      "autoStartFirstCue": false,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-7-1",
+          "note": "ambiance",
+          "trigger": "(idée) début de scène",
+          "actions": [
+            {
+              "id": "ac-7-1a",
+              "type": "sound",
+              "file": "media/sounds/musique-diner.mp3",
+              "loop": true,
+              "keep": true,
+              "volume": 0.25
+            }
+          ]
+        },
+        {
+          "id": "cu-7-2",
+          "note": "toc toc",
+          "trigger": "« On frappe à la porte » (le serveur prépare les boissons)",
+          "actions": [
+            {
+              "id": "ac-7-2a",
+              "type": "sound",
+              "file": "media/sounds/toc-toc.wav"
+            }
+          ]
+        },
+        {
+          "id": "cu-7-3",
+          "note": "fin",
+          "trigger": "(idée) Bibi lève son verre, tout le monde boit, Leila reste silencieuse",
+          "actions": [
+            {
+              "id": "ac-7-3a",
+              "type": "stopKept",
+              "target": "all",
+              "fadeSec": 3
+            },
+            {
+              "id": "ac-7-3b",
+              "type": "fadeToBlack",
+              "fadeSec": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-8",
+      "label": "8",
+      "name": "Le message",
+      "image": "media/images/s08-cave.jpg",
+      "autoStartFirstCue": false,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-8-1",
+          "note": "course",
+          "trigger": "après « …on perd des hommes pour rien. » (silence, quelqu'un court)",
+          "actions": [
+            {
+              "id": "ac-8-1a",
+              "type": "sound",
+              "file": "media/sounds/pas-course.mp3"
+            }
+          ]
+        },
+        {
+          "id": "cu-8-2",
+          "note": "message",
+          "trigger": "(idée) Ezzedine va vers le public et lit",
+          "actions": [
+            {
+              "id": "ac-8-2a",
+              "type": "image",
+              "file": "media/images/s08-message-leila.jpg",
+              "fadeInSec": 1.5
+            }
+          ]
+        },
+        {
+          "id": "cu-8-3",
+          "note": "carte",
+          "trigger": "(idée) « On attaque la livraison, sur les trois routes. »",
+          "actions": [
+            {
+              "id": "ac-8-3a",
+              "type": "image",
+              "file": "media/images/s08-carte-trois-routes.jpg",
+              "fadeInSec": 1
+            }
+          ]
+        },
+        {
+          "id": "cu-8-4",
+          "note": "noir",
+          "trigger": "il sort en courant",
+          "actions": [
+            {
+              "id": "ac-8-4a",
+              "type": "fadeToBlack",
+              "fadeSec": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-9",
+      "label": "9",
+      "name": "La salle des opérations",
+      "image": "media/images/s09-salle-operations.jpg",
+      "autoStartFirstCue": false,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-9-1",
+          "note": "coupure",
+          "trigger": "(idée) Bibi : « …Arrive au résultat ! »",
+          "actions": [
+            {
+              "id": "ac-9-1a",
+              "type": "sound",
+              "file": "media/sounds/coup-sec.wav"
+            },
+            {
+              "id": "ac-9-1b",
+              "type": "fadeToBlack",
+              "fadeSec": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-10",
+      "label": "10",
+      "name": "La victoire",
+      "image": "media/images/s08-cave.jpg",
+      "autoStartFirstCue": false,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-10-1",
+          "note": "chanson",
+          "trigger": "Tous : « Falastine horra ! »",
+          "actions": [
+            {
+              "id": "ac-10-1a",
+              "type": "sound",
+              "file": "media/sounds/ala-3ahdi-ala-dini.mp3",
+              "keep": true,
+              "volume": 1
+            }
+          ]
+        },
+        {
+          "id": "cu-10-2",
+          "note": "fin",
+          "trigger": "(idée) fin de la fête (au choix de la mise en scène)",
+          "actions": [
+            {
+              "id": "ac-10-2a",
+              "type": "stopKept",
+              "target": "all",
+              "fadeSec": 4
+            },
+            {
+              "id": "ac-10-2b",
+              "type": "fadeToBlack",
+              "fadeSec": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-10-5",
+      "label": "10.5",
+      "name": "Un jour plus tôt",
+      "image": "media/images/s10-5-bureau-bibi.jpg",
+      "autoStartFirstCue": true,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-10-5-1",
+          "note": "panneau",
+          "trigger": "ouverture de la scène (Auto)",
+          "actions": [
+            {
+              "id": "ac-10-5-1a",
+              "type": "image",
+              "file": "media/images/s10-5-un-jour-plus-tot.jpg",
+              "fadeInSec": 0.5
+            }
+          ]
+        },
+        {
+          "id": "cu-10-5-2",
+          "note": "téléphone",
+          "trigger": "Bibi fait les cent pas, rouge de colère",
+          "actions": [
+            {
+              "id": "ac-10-5-2a",
+              "type": "sound",
+              "file": "media/sounds/telephone.mp3",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "id": "cu-10-5-3",
+          "note": "décroche",
+          "trigger": "Bibi décroche : « Quoi ?! »",
+          "actions": []
+        },
+        {
+          "id": "cu-10-5-4",
+          "note": "fin + bip",
+          "trigger": "(idée) « …Celui qui fait bip. »",
+          "actions": [
+            {
+              "id": "ac-10-5-4a",
+              "type": "fadeToBlack",
+              "fadeSec": 1
+            },
+            {
+              "id": "ac-10-5-4b",
+              "type": "sound",
+              "file": "media/sounds/bip-faible.wav",
+              "delaySec": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-11",
+      "label": "11",
+      "name": "La paix au Moyen-Orient",
+      "image": "media/images/s11-bataille.jpg",
+      "autoStartFirstCue": true,
+      "letKeptContinue": false,
+      "cues": [
+        {
+          "id": "cu-11-1",
+          "note": "combat",
+          "trigger": "ouverture de la scène (Auto)",
+          "actions": [
+            {
+              "id": "ac-11-1a",
+              "type": "sound",
+              "file": "media/sounds/combat.mp3",
+              "loop": true,
+              "keep": true,
+              "volume": 0.8
+            }
+          ]
+        },
+        {
+          "id": "cu-11-2",
+          "note": "radio Bibi",
+          "trigger": "Zev : « …J'ai besoin de renforts, maintenant ! »",
+          "actions": [
+            {
+              "id": "ac-11-2a",
+              "type": "sound",
+              "file": "media/sounds/radio-gresillement.wav"
+            },
+            {
+              "id": "ac-11-2b",
+              "type": "sound",
+              "file": "media/sounds/voix-radio-bibi.mp3",
+              "delaySec": 0.5
+            }
+          ]
+        },
+        {
+          "id": "cu-11-3",
+          "note": "la cave",
+          "trigger": "on lui couvre la tête d'un sac, changement de lumière",
+          "actions": [
+            {
+              "id": "ac-11-3a",
+              "type": "stopKept",
+              "target": "all",
+              "fadeSec": 2
+            },
+            {
+              "id": "ac-11-3b",
+              "type": "image",
+              "file": "media/images/s08-cave.jpg",
+              "fadeInSec": 2,
+              "keep": true
+            }
+          ]
+        },
+        {
+          "id": "cu-11-4",
+          "note": "électricité 1",
+          "trigger": "Ezzedine : « Tu as coupé notre lumière. Tiens. »",
+          "actions": [
+            {
+              "id": "ac-11-4a",
+              "type": "sound",
+              "file": "media/sounds/electricite.mp3",
+              "volume": 1
+            }
+          ]
+        },
+        {
+          "id": "cu-11-5",
+          "note": "électricité 2",
+          "trigger": "Om-Qassam : « Ça, c'est pour Layla. »",
+          "actions": [
+            {
+              "id": "ac-11-5a",
+              "type": "sound",
+              "file": "media/sounds/electricite.mp3",
+              "volume": 1
+            }
+          ]
+        },
+        {
+          "id": "cu-11-6",
+          "note": "bip",
+          "trigger": "Om-Qassam : « Sa famille, c'est nous. » (silence)",
+          "actions": [
+            {
+              "id": "ac-11-6a",
+              "type": "sound",
+              "file": "media/sounds/bip-faible.wav"
+            }
+          ]
+        },
+        {
+          "id": "cu-11-7",
+          "note": "Leila 1",
+          "trigger": "Zev commence à rire (un rire triste)",
+          "actions": [
+            {
+              "id": "ac-11-7a",
+              "type": "sound",
+              "file": "media/sounds/voix-leila-1.mp3"
+            }
+          ]
+        },
+        {
+          "id": "cu-11-8",
+          "note": "Leila 2",
+          "trigger": "Ezzedine : « Leila ! Ne viens pas ! je t'aime »",
+          "actions": [
+            {
+              "id": "ac-11-8a",
+              "type": "sound",
+              "file": "media/sounds/talkie-gresillement.wav"
+            },
+            {
+              "id": "ac-11-8b",
+              "type": "sound",
+              "file": "media/sounds/voix-leila-2.mp3",
+              "delaySec": 1.5
+            }
+          ]
+        },
+        {
+          "id": "cu-11-9",
+          "note": "EXPLOSION",
+          "trigger": "Leila : « …Papa ! »",
+          "actions": [
+            {
+              "id": "ac-11-9a",
+              "type": "sound",
+              "file": "media/sounds/bips-acceleres.wav"
+            },
+            {
+              "id": "ac-11-9b",
+              "type": "image",
+              "file": "media/images/blanc.png",
+              "delaySec": 2.5,
+              "fadeInSec": 0
+            },
+            {
+              "id": "ac-11-9c",
+              "type": "sound",
+              "file": "media/sounds/explosion.mp3",
+              "delaySec": 2.5
+            },
+            {
+              "id": "ac-11-9d",
+              "type": "fadeToBlack",
+              "delaySec": 2.8,
+              "fadeSec": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-12",
+      "label": "12–13",
+      "name": "La paix de Bibi + Le drapeau",
+      "image": null,
+      "autoStartFirstCue": false,
+      "letKeptContinue": true,
+      "cues": [
+        {
+          "id": "cu-12-1",
+          "note": "lumière froide",
+          "trigger": "après le long silence (≈ 5–8 s)",
+          "actions": [
+            {
+              "id": "ac-12-1a",
+              "type": "image",
+              "file": "media/images/s12-lumiere-froide.jpg",
+              "fadeInSec": 8,
+              "keep": true
+            }
+          ]
+        },
+        {
+          "id": "cu-12-2",
+          "note": "musique finale",
+          "trigger": "(idée) Leila plante le drapeau",
+          "actions": [
+            {
+              "id": "ac-12-2a",
+              "type": "sound",
+              "file": "media/sounds/musique-finale.mp3",
+              "fadeInSec": 4,
+              "keep": true,
+              "volume": 0.7
+            }
+          ]
+        },
+        {
+          "id": "cu-12-3",
+          "note": "noir",
+          "trigger": "Leila : « Vive la Palestine »",
+          "actions": [
+            {
+              "id": "ac-12-3a",
+              "type": "fadeToBlack",
+              "fadeSec": 2
+            }
+          ]
+        },
+        {
+          "id": "cu-12-4",
+          "note": "saluts",
+          "trigger": "(idée) les comédiens reviennent saluer",
+          "actions": [
+            {
+              "id": "ac-12-4a",
+              "type": "image",
+              "file": "media/images/s00-titre.jpg",
+              "fadeInSec": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

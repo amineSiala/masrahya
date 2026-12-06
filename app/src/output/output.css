@@ -1,0 +1,38 @@
+/* The Projecteur: black, no cursor, nothing selectable, nothing else. */
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  cursor: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Single-screen test window: visible cursor, drag the window anywhere */
+body.test-mode {
+  cursor: default;
+  -webkit-app-region: drag;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#scene { z-index: 1; }
+#picture { z-index: 2; }
+#noir { z-index: 3; background: #000; opacity: 0; }
+
+.item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--fit, contain);
+  opacity: 0;
+  background: transparent;
+}
+.item.black { background: #000; }

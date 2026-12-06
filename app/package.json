@@ -1,0 +1,19 @@
+{
+  "name": "masrahiya-regie",
+  "productName": "Masrahiya Regie",
+  "version": "1.0.0",
+  "description": "Regie son + projection pour « La Paix de Bibi »",
+  "private": true,
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "demo": "node scripts/make-demo-show.js --if-missing && electron . --show=demo/show",
+    "smoke": "node scripts/make-demo-show.js --if-missing && electron . --show=demo/show --smoke",
+    "test": "node --test",
+    "dist": "electron-builder --win portable",
+    "postinstall": "install-electron"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1"
+  }
+}

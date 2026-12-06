@@ -4,3 +4,5 @@ app/demo/
 show/media/
 show/backups/
 show/logs/
+show/fichiers-manquants.txt
+*.tmp
