@@ -40,7 +40,7 @@ We are building a minimal desktop **cue player**. The operator opens a scene, an
 | 10 | La victoire | the cellar | the song « Ala 3ahdi ala dini » |
 | 10.5 | Un jour plus tôt | Bibi's office | "UN JOUR PLUS TÔT" card (an image), phone ringing |
 | 11 | La paix au Moyen-Orient | ruins, smoke | combat loop, Bibi's calm radio voice, cut to the cellar, electric shocks ×2, faint beep, accelerating beeps → **white flash + explosion → total black**, then Leila's voice ×2 on the talkie in the dark |
-| 12–13 | La paix de Bibi · Le drapeau | none (black), then a slow cold light | long silence, final music (idea), noir, curtain call |
+| 12–13 | La paix de Bibi · Le drapeau | none (black), then a slow cold light | long silence; sad music while Leila cries; the slogan in silence; « Vive la Palestine » song + noir; curtain call |
 
 Scenes 12 and 13 are one app scene because there is no blackout between them. The 5 recorded voices, and who records each one, are listed in CONDUITE.md under "Voix à enregistrer".
 
@@ -251,7 +251,7 @@ masrahiya/
 - Files are found by name anywhere under `show/` (a sound dropped in `media/images/` still works), with any supported extension. New files are picked up while the app runs.
 - The Projecteur window stays always on top on the external screen (above the Windows taskbar). When a screen is plugged in, the output moves there by itself; when it is unplugged, it becomes a small test window so it never covers the Régie. "Projecteur ⟳" forces it back.
 - `lancer.bat` starts Electron directly and closes its console window, so closing a console can't kill the show.
-- The final music of scene 12–13 (kept) plays through the noir and the bows until STOP: no extra cue was invented.
+- The « Vive la Palestine » song of scene 12–13 (kept) plays through the noir and the bows until STOP.
 
 ### Scene 1, from `files/secne 1/` (8 Dec 2026)
 
@@ -289,6 +289,12 @@ masrahiya/
 - `bips-acceleres.wav` is built to stop at 2.45 s so the explosion and flash at +2.5 s follow it directly; generated sounds have their leading silence cut for the same reason.
 - Generated sounds are loudness-normalized (voices and one-shots −16 to −12 LUFS, background loops −20 LUFS) before the cue volumes apply.
 - `acouphene.mp3` stays an unused option (not in show.json).
+
+### Scene 13, from the team (8 Dec 2026)
+
+- Sad music (`musique-finale.mp3`) starts on « Maman ! Papa ! » while Leila cries over her parents.
+- When she stands for the slogan (« Ils peuvent prendre nos maisons… »), cue 3 fades out **only that music** (a stop-kept action targeted at it), so the kept cold light stays and the slogan is said in silence.
+- On « Vive la Palestine », cue 4 starts `leve-palestina.mp3` (kept; « Leve Palestina » by Kofia, Mincer's War Remix, supplied by the team, at 70 % because it is mastered loud) and fades the projector to black; the song carries the bows (cue 5).
 
 ## 14. Open points
 

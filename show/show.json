@@ -946,8 +946,8 @@
         },
         {
           "id": "cu-12-2",
-          "note": "musique finale",
-          "trigger": "Leila plante le drapeau",
+          "note": "musique triste",
+          "trigger": "Leila : « Maman ! Papa ! » (elle voit ses parents par terre, elle va pleurer)",
           "actions": [
             {
               "id": "ac-12-2a",
@@ -963,11 +963,35 @@
         },
         {
           "id": "cu-12-3",
-          "note": "noir",
-          "trigger": "Leila : « Vive la Palestine »",
+          "note": "slogan",
+          "trigger": "Leila se relève, au centre : « Ils peuvent prendre nos maisons… »",
           "actions": [
             {
               "id": "ac-12-3a",
+              "type": "stopKept",
+              "target": "ac-12-2a",
+              "fadeSec": 5,
+              "delaySec": 0
+            }
+          ]
+        },
+        {
+          "id": "cu-12-4",
+          "note": "chanson + noir",
+          "trigger": "Leila, face au public : « Vive la Palestine »",
+          "actions": [
+            {
+              "id": "ac-12-4a",
+              "type": "sound",
+              "file": "media/sounds/leve-palestina.mp3",
+              "fadeInSec": 0,
+              "keep": true,
+              "volume": 0.7,
+              "delaySec": 0,
+              "loop": false
+            },
+            {
+              "id": "ac-12-4b",
               "type": "fadeToBlack",
               "fadeSec": 2,
               "delaySec": 0
@@ -975,12 +999,12 @@
           ]
         },
         {
-          "id": "cu-12-4",
+          "id": "cu-12-5",
           "note": "saluts",
-          "trigger": "les comédiens reviennent saluer",
+          "trigger": "les comédiens reviennent saluer (la chanson continue)",
           "actions": [
             {
-              "id": "ac-12-4a",
+              "id": "ac-12-5a",
               "type": "image",
               "file": "media/images/s00-titre.jpg",
               "fadeInSec": 2,
