@@ -130,7 +130,11 @@
               "id": "ac-2-0a",
               "type": "sound",
               "file": "media/sounds/s02-avant-discours.wav",
-              "volume": 1
+              "volume": 1,
+              "delaySec": 0,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
@@ -168,7 +172,9 @@
               "file": "media/sounds/s03-montee.wav",
               "delaySec": 10,
               "volume": 0.8,
-              "keep": true
+              "keep": true,
+              "fadeInSec": 0,
+              "loop": false
             },
             {
               "id": "ac-3-1e",
@@ -191,13 +197,18 @@
               "id": "ac-3-2b",
               "type": "stopKept",
               "target": "all",
-              "fadeSec": 0.5
+              "fadeSec": 0.5,
+              "delaySec": 0
             },
             {
               "id": "ac-3-2c",
               "type": "sound",
               "file": "media/sounds/s03-explosion.wav",
-              "volume": 0.8
+              "volume": 0.8,
+              "delaySec": 0,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
@@ -243,7 +254,8 @@
               "loop": true,
               "keep": true,
               "volume": 0.15,
-              "fadeInSec": 3
+              "fadeInSec": 3,
+              "delaySec": 0
             }
           ]
         },
@@ -289,7 +301,8 @@
               "loop": true,
               "keep": true,
               "volume": 0.2,
-              "fadeInSec": 3
+              "fadeInSec": 3,
+              "delaySec": 0
             }
           ]
         },
@@ -362,7 +375,8 @@
               "loop": true,
               "keep": true,
               "volume": 0.2,
-              "fadeInSec": 3
+              "fadeInSec": 3,
+              "delaySec": 0
             }
           ]
         },
@@ -408,7 +422,8 @@
               "loop": true,
               "keep": true,
               "volume": 0.2,
-              "fadeInSec": 3
+              "fadeInSec": 3,
+              "delaySec": 0
             }
           ]
         },
@@ -621,6 +636,16 @@
               "fadeInSec": 0.5,
               "delaySec": 0,
               "keep": false
+            },
+            {
+              "id": "ac-10-5-1b",
+              "type": "sound",
+              "file": "media/sounds/voix-un-jour-plus-tot.mp3",
+              "delaySec": 0.5,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
@@ -799,11 +824,58 @@
         },
         {
           "id": "cu-11-7",
-          "note": "Leila 1",
-          "trigger": "Zev commence à rire (un rire triste)",
+          "note": "EXPLOSION",
+          "trigger": "Zev comprend et commence à rire (un rire triste, qui se casse)",
           "actions": [
             {
               "id": "ac-11-7a",
+              "type": "sound",
+              "file": "media/sounds/bips-acceleres.wav",
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
+            },
+            {
+              "id": "ac-11-7b",
+              "type": "image",
+              "file": "media/images/blanc.png",
+              "delaySec": 2.5,
+              "fadeInSec": 0,
+              "keep": false
+            },
+            {
+              "id": "ac-11-7c",
+              "type": "sound",
+              "file": "media/sounds/explosion.mp3",
+              "delaySec": 2.5,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": true
+            },
+            {
+              "id": "ac-11-7d",
+              "type": "fadeToBlack",
+              "delaySec": 2.8,
+              "fadeSec": 1.5
+            }
+          ]
+        },
+        {
+          "id": "cu-11-8",
+          "note": "Leila 1",
+          "trigger": "dans le noir, après l'explosion (quelques secondes de silence)",
+          "actions": [
+            {
+              "id": "ac-11-8a",
+              "type": "fadeToBlack",
+              "delaySec": 0,
+              "fadeSec": 0
+            },
+            {
+              "id": "ac-11-8b",
               "type": "sound",
               "file": "media/sounds/voix-leila-1.mp3",
               "delaySec": 0,
@@ -815,12 +887,18 @@
           ]
         },
         {
-          "id": "cu-11-8",
+          "id": "cu-11-9",
           "note": "Leila 2",
-          "trigger": "Ezzedine : « Leila ! Ne viens pas ! je t'aime »",
+          "trigger": "fin de la 1re voix de Leila (« …J'arrive ! »)",
           "actions": [
             {
-              "id": "ac-11-8a",
+              "id": "ac-11-9a",
+              "type": "fadeToBlack",
+              "delaySec": 0,
+              "fadeSec": 0
+            },
+            {
+              "id": "ac-11-9b",
               "type": "sound",
               "file": "media/sounds/talkie-gresillement.wav",
               "delaySec": 0,
@@ -830,7 +908,7 @@
               "keep": false
             },
             {
-              "id": "ac-11-8b",
+              "id": "ac-11-9c",
               "type": "sound",
               "file": "media/sounds/voix-leila-2.mp3",
               "delaySec": 1.5,
@@ -838,47 +916,6 @@
               "fadeInSec": 0,
               "loop": false,
               "keep": false
-            }
-          ]
-        },
-        {
-          "id": "cu-11-9",
-          "note": "EXPLOSION",
-          "trigger": "Leila : « …Papa ! »",
-          "actions": [
-            {
-              "id": "ac-11-9a",
-              "type": "sound",
-              "file": "media/sounds/bips-acceleres.wav",
-              "delaySec": 0,
-              "volume": 1,
-              "fadeInSec": 0,
-              "loop": false,
-              "keep": false
-            },
-            {
-              "id": "ac-11-9b",
-              "type": "image",
-              "file": "media/images/blanc.png",
-              "delaySec": 2.5,
-              "fadeInSec": 0,
-              "keep": false
-            },
-            {
-              "id": "ac-11-9c",
-              "type": "sound",
-              "file": "media/sounds/explosion.mp3",
-              "delaySec": 2.5,
-              "volume": 1,
-              "fadeInSec": 0,
-              "loop": false,
-              "keep": false
-            },
-            {
-              "id": "ac-11-9d",
-              "type": "fadeToBlack",
-              "delaySec": 2.8,
-              "fadeSec": 1.5
             }
           ]
         }

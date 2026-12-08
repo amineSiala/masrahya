@@ -113,7 +113,6 @@ Image de scène : `s05-maison-nuit.jpg` — la maison la nuit, une bougie.
 | 3 | fin | Ezzedine : « Je te le promets » | Arrêter gardés · 3 s · Noir · 3 s | choisi |
 
 - La chanson joue doucement sous le dialogue, en boucle sans coupure. Elle continue pendant le talkie et s'efface avec le noir au cue 3.
-- Les deux sons du talkie (cue 2) manquent encore : tant qu'ils ne sont pas là, le bouton 2 affiche ⚠ et ne joue rien (la chanson continue).
 - Les fichiers viennent de `files/scene 5/` : `s05-maison-nuit.jpg` = `image/Gemini_Generated_Image_map9pnmap9pnmap9.jpg` ; `s05-chanson.wav` = `sounds/s05_song.mp3` sans le silence du début (avant 1,75 s) ni la fin qui s'éteint (après 68,6 s), la fin enchaînée sur le début en fondu de 3 s (boucle de 63,9 s).
 
 ## 6 · Chez Zev
@@ -176,7 +175,7 @@ Image de scène : `s10-5-bureau-bibi.jpg` — le bureau de Bibi.
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | panneau | ouverture de la scène (Auto) | Image `s10-5-un-jour-plus-tot.jpg` (texte blanc sur noir) · fondu 0,5 s — option : Son `voix-un-jour-plus-tot.mp3` | script |
+| 1 | panneau | ouverture de la scène (Auto) | Image `s10-5-un-jour-plus-tot.jpg` (texte blanc sur noir) · fondu 0,5 s · Son `voix-un-jour-plus-tot.mp3` · +0,5 s | script |
 | 2 | téléphone | Bibi fait les cent pas, rouge de colère | Son `telephone.mp3` · boucle | script |
 | 3 | décroche | Bibi décroche : « Quoi ?! » | (vide) | script |
 | 4 | fin + bip | « …Celui qui fait bip. » | Noir · 1 s · Son `bip-faible.wav` · +1,5 s | idée |
@@ -195,12 +194,15 @@ Image de scène : `s11-bataille.jpg` — ruines et fumée, très sombre. Les str
 | 4 | électricité 1 | Ezzedine : « Tu as coupé notre lumière. Tiens. » | Son `electricite.mp3` · 100 % | script |
 | 5 | électricité 2 | Om-Qassam : « Ça, c'est pour Layla. » | Son `electricite.mp3` · 100 % | script |
 | 6 | bip | Om-Qassam : « Sa famille, c'est nous. » (silence) | Son `bip-faible.wav` | script |
-| 7 | Leila 1 | Zev commence à rire (un rire triste) | Son `voix-leila-1.mp3` | script |
-| 8 | Leila 2 | Ezzedine : « Leila ! Ne viens pas ! je t'aime » | Son `talkie-gresillement.wav` · Son `voix-leila-2.mp3` · +1,5 s | script |
-| 9 | EXPLOSION | Leila : « …Papa ! » | Son `bips-acceleres.wav` · Image `blanc.png` · +2,5 s · fondu 0 s · Son `explosion.mp3` · +2,5 s · Noir · +2,8 s · 1,5 s — option : Son `acouphene.mp3` · +3 s · garder | script |
+| 7 | EXPLOSION | Zev comprend et commence à rire (un rire triste, qui se casse) | Son `bips-acceleres.wav` · Image `blanc.png` · +2,5 s · fondu 0 s · Son `explosion.mp3` · +2,5 s · garder · Noir · +2,8 s · 1,5 s — option : Son `acouphene.mp3` · +3 s · garder | script |
+| 8 | Leila 1 | dans le noir, après l'explosion (quelques secondes de silence) | Noir · 0 s · Son `voix-leila-1.mp3` | script |
+| 9 | Leila 2 | fin de la 1re voix de Leila (« …J'arrive ! ») | Noir · 0 s · Son `talkie-gresillement.wav` · Son `voix-leila-2.mp3` · +1,5 s | script |
 
-- Cue 3 : l'image de la cave est gardée, donc elle reste pendant les cues 4 à 8.
-- Cue 9 : un seul flash blanc ne pose pas de problème. Mais il ne faut jamais faire clignoter le projecteur plus de 3 fois par seconde (risque d'épilepsie).
+- Cue 3 : l'image de la cave est gardée, donc elle reste pendant les cues 4 à 7.
+- Cue 7 : les bips accélèrent, puis flash blanc + explosion à 2,5 s, et le noir à 2,8 s. **Ne rien cliquer avant le noir** : un clic trop tôt annulerait le flash, l'explosion et le noir.
+- Cue 7 : un seul flash blanc ne pose pas de problème. Mais il ne faut jamais faire clignoter le projecteur plus de 3 fois par seconde (risque d'épilepsie).
+- Les voix de Leila (cues 8 et 9) arrivent **après** l'explosion, dans le noir, sur les corps. Leur action « Noir » garde le projecteur noir (sans elle, l'image des ruines reviendrait). L'explosion est gardée : elle n'est pas coupée par le cue 8 et finit toute seule.
+- Cue 9 : attendre la fin de la 1re voix, sinon elle est coupée.
 
 ## 12–13 · La paix de Bibi + Le drapeau — option Continuer
 
@@ -214,7 +216,7 @@ Image de scène : **aucune** (noir), pour « Un long silence dans le noir. »
 | 3 | noir | Leila : « Vive la Palestine » | Noir · 2 s | script |
 | 4 | saluts | les comédiens reviennent saluer | Image `s00-titre.jpg` · fondu 2 s | idée |
 
-Avec l'option Continuer, l'acouphène du cue 9 de la scène 11 (s'il est utilisé) continue dans le silence.
+Avec l'option Continuer, la fin de l'explosion et l'acouphène du cue 7 de la scène 11 (s'il est utilisé) continue dans le silence.
 
 ---
 
@@ -272,6 +274,8 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 
 ### Voix à enregistrer — dans `show/media/sounds/`
 
+**8 déc. 2026 : les 5 voix manquantes ont été faites avec ElevenLabs** (voix de synthèse, 2 prises chacune, dans `files/voix/`). Les grésillements `talkie-gresillement.wav` et `radio-gresillement.wav` aussi (4 variantes chacun dans `files/gresillements/` ; la variante 1, coupée à 1,6 s et 1 s pour finir juste avant la voix). La prise 1 est dans `show/media/sounds/`, avec le filtre talkie (Leila, l'officier) ou radio (Bibi). Pour essayer la prise 2, ou remplacer par une vraie voix enregistrée : même nom de fichier dans `show/media/sounds/`.
+
 1. Enregistrer au téléphone, dans un endroit calme.
 2. Ouvrir le fichier dans Audacity : Effet → égaliseur « Filter Curve EQ ».
 3. Choisir le préréglage « Walkie-talkie » pour le talkie, ou « AM Radio » pour la radio (noms anglais ; ils peuvent être traduits en français).
@@ -284,7 +288,7 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 | voix-radio-bibi.mp3 | « Ne t'inquiète pas, Zev. Ils arrivent. Ils arrivent. » (très calme) | Mahdi | 11 |
 | voix-leila-1.mp3 | « Maman ? Papa ? C'est moi ! Ils m'ont sortie ! J'arrive ! » | Fatma | 11 |
 | voix-leila-2.mp3 | « Papa ? Je n'entends rien… Papa ! » | Fatma | 11 |
-| voix-un-jour-plus-tot.mp3 (option) | « Un jour plus tôt. » | au choix | 10.5 |
+| voix-un-jour-plus-tot.mp3 | « Un jour plus tôt. » | au choix | 10.5 |
 
 ## Points à décider
 

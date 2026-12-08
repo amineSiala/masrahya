@@ -39,7 +39,7 @@ We are building a minimal desktop **cue player**. The operator opens a scene, an
 | 9 | La salle des opérations | operations room | cliffhanger cut to black (idea) |
 | 10 | La victoire | the cellar | the song « Ala 3ahdi ala dini » |
 | 10.5 | Un jour plus tôt | Bibi's office | "UN JOUR PLUS TÔT" card (an image), phone ringing |
-| 11 | La paix au Moyen-Orient | ruins, smoke | combat loop, Bibi's calm radio voice, cut to the cellar, electric shocks ×2, faint beep, Leila's voice ×2 on the talkie, accelerating beeps → **white flash + explosion → total black** |
+| 11 | La paix au Moyen-Orient | ruins, smoke | combat loop, Bibi's calm radio voice, cut to the cellar, electric shocks ×2, faint beep, accelerating beeps → **white flash + explosion → total black**, then Leila's voice ×2 on the talkie in the dark |
 | 12–13 | La paix de Bibi · Le drapeau | none (black), then a slow cold light | long silence, final music (idea), noir, curtain call |
 
 Scenes 12 and 13 are one app scene because there is no blackout between them. The 5 recorded voices, and who records each one, are listed in CONDUITE.md under "Voix à enregistrer".
@@ -240,7 +240,7 @@ masrahiya/
 
 ### Defaults added while building M1 (6 Dec 2026)
 
-- **LANCER never opens the next scene while a countdown is running** (same for "Scène suivante →"). Opening a scene cancels pending actions; this protects scene 11 cue 9 (flash + explosion at +2.5 s) from a nervous second click.
+- **LANCER never opens the next scene while a countdown is running** (same for "Scène suivante →"). Opening a scene cancels pending actions; this protects scene 11 cue 7 (flash + explosion at +2.5 s) from a nervous second click.
 - LANCER's 1 s guard also counts scene openings, so a double-tap never opens a scene *and* fires its cue 1.
 - In the scene list, clicking the scene that is already open just goes back to it; it never reopens it (that would stop the kept sounds).
 - After any click that changes the Régie screen, clicks are ignored for 0.5 s, so a double-click on a scene can't fire a cue.
@@ -266,6 +266,12 @@ masrahiya/
 - **Scene 3:** `s03.mp3` is a full sequence: helicopter approach, bang, hovering, explosion, heartbeat. It replaces the planned helicopter, drones and Humvee. Cue 1 (auto) plays the build-up at +10 s, then a seamless helicopter loop. Cue 2 (« Restez près de moi ! ») stops the helicopter and plays the explosion + heartbeat, instead of a door sound. There is no Humvee sound, so the mother's « Qui est-ce ?! » is set in rehearsal.
 - **Scenes 4, 5, 6, 7:** the folder's sound is cue 1, looping quietly under the dialogue (kept) until the scene's end cue fades it out with the noir. In scene 5 it is a song, and it replaces the planned night ambience.
 - The end cues of scenes 4–7 are now decided, not ideas.
+
+### Scene 11, from the updated script (8 Dec 2026)
+
+- The explosion now comes before Leila's voices. Cue 7 (Zev starts to laugh) is the beeps → white flash + explosion → black. Cues 8 and 9 are Leila's two talkie lines, in the dark, after the explosion. The line « Leila ! Ne viens pas ! je t'aime » is no longer in the script.
+- Black is never kept, so the two voice cues each start with a 0 s "Fondu au noir": the black already on screen stays untouched, and the ruins image doesn't come back.
+- The explosion sound is kept, so the first voice cue doesn't cut it; it ends by itself (scene 12–13 lets kept items continue).
 
 ### Defaults added while preparing the scenes
 
