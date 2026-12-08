@@ -130,7 +130,7 @@ Image de scène : `s06-appartement.jpg` — appartement moderne.
 
 ## 7 · Le dîner
 
-Image de scène : `s07-salle-a-manger.jpg` — grande salle à manger luxueuse. **Pas encore fournie** (rien dans `files/scene 7/`) : le projecteur reste noir pendant toute la scène tant qu'elle manque.
+Image de scène : `s07-salle-a-manger.jpg` — grande salle luxueuse : lustre en cristal, vue sur la ville la nuit, longue table de dîner. Elle reste la même pendant toute la scène.
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ Image de scène : `s07-salle-a-manger.jpg` — grande salle à manger luxueuse. 
 
 - La musique du dîner tourne en boucle, doucement, sous les dialogues. Elle est gardée : elle continue pendant le cue 2 et s'arrête en fondu avec le noir du cue 3.
 - `toc-toc.wav` manque encore : le cue 2 affiche ⚠ tant qu'il n'est pas ajouté (sinon, on frappe en vrai).
-- Le son vient de `files/scene 7/` : `s07-musique-diner.wav` = `dine_bibi.mp3` mis en boucle sans coupure (la fin s'enchaîne sur le début en fondu de 3 s, ≈ 30 s ; 1 dB plus bas que l'original pour ne pas saturer).
+- Les fichiers viennent de `files/scene 7/` : `s07-salle-a-manger.jpg` = `image/Gemini_Generated_Image_itlqcnitlqcnitlq.jpg` ; `s07-musique-diner.wav` = `dine_bibi.mp3` mis en boucle sans coupure (la fin s'enchaîne sur le début en fondu de 3 s, ≈ 30 s ; 1 dB plus bas que l'original pour ne pas saturer).
 
 ## 8 · Le message
 
@@ -153,6 +153,8 @@ Image de scène : `s08-cave.jpg` — la cave de la résistance (elle sert aussi 
 | 3 | carte | « On attaque la livraison, sur les trois routes. » | Image `s08-carte-trois-routes.jpg` (mer, oliviers, nord, l'usine à l'est) · fondu 1 s | idée |
 | 4 | noir | il sort en courant | Noir · 1 s | script |
 
+- L'image vient de `files/scene 8/image/` (photo WhatsApp du 6 déc.) : la cave, avec le mur de photos et la carte aux fils rouges (« Zev », « Bibi »). Elle n'est pas en 16:9 (1010×687) : bandes noires à gauche et à droite.
+
 ## 9 · La salle des opérations
 
 Image de scène : `s09-salle-operations.jpg` — bureau, cartes, écrans.
@@ -160,6 +162,8 @@ Image de scène : `s09-salle-operations.jpg` — bureau, cartes, écrans.
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
 | 1 | coupure | Bibi : « …Arrive au résultat ! » | Son `coup-sec.wav` · Noir · 0 s | idée |
+
+- L'image est la même qu'en scène 10.5 (`files/scene 10.5/image/`, photo WhatsApp du 6 déc.) : une salle de commandement, avec des cartes, un écran de bataille et des drapeaux israéliens.
 
 ## 10 · La victoire
 
@@ -182,6 +186,8 @@ Image de scène : `s10-5-bureau-bibi.jpg` — le bureau de Bibi.
 | 4 | fin + bip | « …Celui qui fait bip. » | Noir · 1 s · Son `bip-faible.wav` · +1,5 s | idée |
 
 Le cue 2 efface le panneau, et le bureau apparaît.
+
+- L'image vient de `files/scene 10.5/image/` (photo WhatsApp du 6 déc.) : une salle de commandement (cartes, écran de bataille, drapeaux israéliens). Elle sert aussi en scène 9.
 
 ## 11 · La paix au Moyen-Orient — option Auto
 

@@ -34,9 +34,9 @@ We are building a minimal desktop **cue player**. The operator opens a scene, an
 | 4 | La chaise | concrete cell | quiet music loop |
 | 5 | L'attente | the house at night | a song, softly, looping; walkie-talkie crackle + recorded voice |
 | 6 | Chez Zev | modern apartment | soft music loop |
-| 7 | Le dîner | grand dining room (picture not provided yet) | dinner music loop; knock at the door |
+| 7 | Le dîner | grand dining room | dinner music loop; knock at the door |
 | 8 | Le message | resistance cellar | running footsteps; Leila's handwritten message and a map of the 3 routes (ideas); noir |
-| 9 | La salle des opérations | operations room | cliffhanger cut to black (idea) |
+| 9 | La salle des opérations | operations room (same picture as 10.5) | cliffhanger cut to black (idea) |
 | 10 | La victoire | the cellar | the song « Ala 3ahdi ala dini » |
 | 10.5 | Un jour plus tôt | Bibi's office | "UN JOUR PLUS TÔT" card (an image), phone ringing |
 | 11 | La paix au Moyen-Orient | ruins, smoke | combat loop, Bibi's calm radio voice, cut to the cellar, electric shocks ×2, faint beep, Leila's voice ×2 on the talkie, accelerating beeps → **white flash + explosion → total black** |
@@ -261,7 +261,8 @@ masrahiya/
 
 ### Scenes 2–7, from `files/scene 2` … `files/scene 7` (8 Dec 2026)
 
-- Each scene gets the picture from its folder as its scene image. Scene 7 has no picture yet, so its projector stays black.
+- Each scene gets the picture from its folder as its scene image (scene 7's picture arrived later the same day).
+- Scenes 8 and 10.5 got their pictures too: the resistance cellar becomes `s08-cave.jpg`, so it also shows in scene 10 and in scene 11's cellar cue; the war room in `files/scene 10.5` becomes Bibi's office, `s10-5-bureau-bibi.jpg`, and scene 9's operations room too (`s09-salle-operations.jpg` is a copy of it).
 - **Scene 2:** `bibi_before_speach.mp3` starts by itself when the scene opens and plays once (a 2 s fade was added at its end). Then the existing noir cue.
 - **Scene 3:** `s03.mp3` is a full sequence: helicopter approach, bang, hovering, explosion, heartbeat. It replaces the planned helicopter, drones and Humvee. Cue 1 (auto) plays the build-up at +10 s, then a seamless helicopter loop. Cue 2 (« Restez près de moi ! ») stops the helicopter and plays the explosion + heartbeat, instead of a door sound. There is no Humvee sound, so the mother's « Qui est-ce ?! » is set in rehearsal.
 - **Scenes 4, 5, 6, 7:** the folder's sound is cue 1, looping quietly under the dialogue (kept) until the scene's end cue fades it out with the noir. In scene 5 it is a song, and it replaces the planned night ambience.
