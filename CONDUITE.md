@@ -6,7 +6,7 @@
 ## Comment lire ce fichier
 
 - **Top** : le moment exact où la régie clique (une réplique, ou une action sur scène).
-- **Src** : `script` = c'est écrit dans le texte · `idée` = une proposition, à garder ou à supprimer · `choisi` = retenu par Amine (les sons et les images viennent du dossier `files/`).
+- **Src** : `script` = c'est écrit dans le texte · `idée` = une proposition (toutes retenues le 8 déc. 2026) · `choisi` = retenu par Amine (les sons et les images viennent du dossier `files/`).
 - **Règle de base** : chaque clic arrête en fondu (~1 s) tout ce qui joue, **sauf ce qui est gardé**.
 - **Notation des actions** :
   - `Son helicoptere.mp3 · +10 s · boucle · garder · 80 %` → le son démarre 10 s après le clic, tourne en boucle, survit aux cues suivants, volume 80 %.
@@ -36,13 +36,13 @@
 
 ---
 
-## 0 · Accueil (idée)
+## 0 · Accueil
 
 Image de scène : `s00-titre.jpg` — l'affiche « La Paix de Bibi ».
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | accueil | entrée du public | Son `musique-accueil.mp3` · boucle · 60 % | idée |
+| 1 | accueil | entrée du public | Son `musique-accueil.mp3` · boucle · 60 % | choisi |
 
 ## 1 · La maison
 
@@ -138,7 +138,6 @@ Image de scène : `s07-salle-a-manger.jpg` — grande salle luxueuse : lustre en
 | 3 | fin | Bibi lève son verre, tout le monde boit, Leila reste silencieuse | Arrêter gardés · 3 s · Noir · 3 s | choisi |
 
 - La musique du dîner tourne en boucle, doucement, sous les dialogues. Elle est gardée : elle continue pendant le cue 2 et s'arrête en fondu avec le noir du cue 3.
-- `toc-toc.wav` manque encore : le cue 2 affiche ⚠ tant qu'il n'est pas ajouté (sinon, on frappe en vrai).
 - Les fichiers viennent de `files/scene 7/` : `s07-salle-a-manger.jpg` = `image/Gemini_Generated_Image_itlqcnitlqcnitlq.jpg` ; `s07-musique-diner.wav` = `dine_bibi.mp3` mis en boucle sans coupure (la fin s'enchaîne sur le début en fondu de 3 s, ≈ 30 s ; 1 dB plus bas que l'original pour ne pas saturer).
 
 ## 8 · Le message
@@ -148,8 +147,8 @@ Image de scène : `s08-cave.jpg` — la cave de la résistance (elle sert aussi 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
 | 1 | course | après « …on perd des hommes pour rien. » (silence, quelqu'un court) | Son `pas-course.mp3` | script |
-| 2 | message | Ezzedine va vers le public et lit | Image `s08-message-leila.jpg` (le message écrit à la main) · fondu 1,5 s | idée |
-| 3 | carte | « On attaque la livraison, sur les trois routes. » | Image `s08-carte-trois-routes.jpg` (mer, oliviers, nord, l'usine à l'est) · fondu 1 s | idée |
+| 2 | message | Ezzedine va vers le public et lit | Image `s08-message-leila.jpg` (le message écrit à la main) · fondu 1,5 s | choisi |
+| 3 | carte | « On attaque la livraison, sur les trois routes. » | Image `s08-carte-trois-routes.jpg` (mer, oliviers, nord, l'usine à l'est) · fondu 1 s | choisi |
 | 4 | noir | il sort en courant | Noir · 1 s | script |
 
 - L'image vient de `files/scene 8/image/` (photo WhatsApp du 6 déc.) : la cave, avec le mur de photos et la carte aux fils rouges (« Zev », « Bibi »). Elle n'est pas en 16:9 (1010×687) : bandes noires à gauche et à droite.
@@ -160,7 +159,7 @@ Image de scène : `s09-salle-operations.jpg` — bureau, cartes, écrans.
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | coupure | Bibi : « …Arrive au résultat ! » | Son `coup-sec.wav` · Noir · 0 s | idée |
+| 1 | coupure | Bibi : « …Arrive au résultat ! » | Son `coup-sec.wav` · Noir · 0 s | choisi |
 
 - L'image est la même qu'en scène 10.5 (`files/scene 10.5/image/`, photo WhatsApp du 6 déc.) : une salle de commandement, avec des cartes, un écran de bataille et des drapeaux israéliens.
 
@@ -171,7 +170,7 @@ Image de scène : `s08-cave.jpg` — la même cave.
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
 | 1 | chanson | Tous : « Falastine horra ! » | Son `ala-3ahdi-ala-dini.mp3` · garder · 100 % | script |
-| 2 | fin | fin de la fête (au choix de la mise en scène) | Arrêter gardés · 4 s · Noir · 4 s | idée |
+| 2 | fin | fin de la fête (au choix de la mise en scène) | Arrêter gardés · 4 s · Noir · 4 s | choisi |
 
 ## 10.5 · Un jour plus tôt — option Auto
 
@@ -182,7 +181,7 @@ Image de scène : `s10-5-bureau-bibi.jpg` — le bureau de Bibi.
 | 1 | panneau | ouverture de la scène (Auto) | Image `s10-5-un-jour-plus-tot.jpg` (texte blanc sur noir) · fondu 0,5 s · Son `voix-un-jour-plus-tot.mp3` · +0,5 s | script |
 | 2 | téléphone | Bibi fait les cent pas, rouge de colère | Son `telephone.mp3` · boucle | script |
 | 3 | décroche | Bibi décroche : « Quoi ?! » | (vide) | script |
-| 4 | fin + bip | « …Celui qui fait bip. » | Noir · 1 s · Son `bip-faible.wav` · +1,5 s | idée |
+| 4 | fin + bip | « …Celui qui fait bip. » | Noir · 1 s · Son `bip-faible.wav` · +1,5 s | choisi |
 
 Le cue 2 efface le panneau, et le bureau apparaît.
 
@@ -218,9 +217,9 @@ Image de scène : **aucune** (noir), pour « Un long silence dans le noir. »
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
 | 1 | lumière froide | après le long silence (≈ 5–8 s) | Image `s12-lumiere-froide.jpg` (bleu-gris, sombre) · fondu 8 s · garder | script |
-| 2 | musique finale | Leila plante le drapeau | Son `musique-finale.mp3` · fondu 4 s · garder · 70 % | idée |
+| 2 | musique finale | Leila plante le drapeau | Son `musique-finale.mp3` · fondu 4 s · garder · 70 % | choisi |
 | 3 | noir | Leila : « Vive la Palestine » | Noir · 2 s | script |
-| 4 | saluts | les comédiens reviennent saluer | Image `s00-titre.jpg` · fondu 2 s | idée |
+| 4 | saluts | les comédiens reviennent saluer | Image `s00-titre.jpg` · fondu 2 s | choisi |
 
 Avec l'option Continuer, la fin de l'explosion et l'acouphène du cue 7 de la scène 11 (s'il est utilisé) continue dans le silence.
 
@@ -228,11 +227,18 @@ Avec l'option Continuer, la fin de l'explosion et l'acouphène du cue 7 de la sc
 
 ## À préparer
 
+**8 déc. 2026 : tout est prêt.** Plus aucun fichier ne manque (`show/fichiers-manquants.txt` est vide). D'où viennent les fichiers :
+
+- **Faits avec ElevenLabs** (originaux bruts dans `files/elevenlabs/`, les autres prises sur la page ElevenLabs « La Paix de Bibi – voix ») : `toc-toc.wav`, `pas-course.mp3`, `coup-sec.wav`, `telephone.mp3`, `combat.mp3`, `electricite.mp3`, `explosion.mp3`, `musique-accueil.mp3`, `musique-finale.mp3`, `ala-3ahdi-ala-dini.mp3`, `s08-message-leila.jpg`, `s08-carte-trois-routes.jpg`, `s11-bataille.jpg`.
+- **Fabriqués exactement** (pas d'IA) : `blanc.png`, `s12-lumiere-froide.jpg`, `s10-5-un-jour-plus-tot.jpg`, `s00-titre.jpg`, `bip-faible.wav`, `bips-acceleres.wav` (les bips accélèrent pendant 2,45 s et s'arrêtent juste avant l'explosion, à +2,5 s).
+- ⚠ **`ala-3ahdi-ala-dini.mp3` n'est pas la vraie chanson** : c'est une marche de victoire originale (darbouka, chœur), en attendant. Déposer la vraie chanson sous ce même nom dans `show/media/sounds/` pour la remplacer.
+- Préparation : silence du début coupé (l'explosion tombe pile sur le flash), volumes harmonisés, boucles sans coupure pour `combat.mp3` (≈ 56 s), `telephone.mp3` (≈ 45 s) et `musique-accueil.mp3` (≈ 54 s). Les volumes se règlent encore à la répétition technique.
+
 ### Images — JPG 1920×1080, dans `show/media/images/`
 
 | Fichier | Contenu | Src |
 |---|---|---|
-| s00-titre.jpg | l'affiche « La Paix de Bibi » | idée |
+| s00-titre.jpg | l'affiche « La Paix de Bibi » | choisi |
 | s01-maison.jpg | intérieur d'une petite maison à Gaza | script |
 | s02-salle-de-presse.jpg | salle de presse, pupitre, drapeau | script |
 | s03-maison-palestinienne.jpg | photo d'une maison palestinienne | script |
@@ -241,12 +247,12 @@ Avec l'option Continuer, la fin de l'explosion et l'acouphène du cue 7 de la sc
 | s06-appartement.jpg | appartement moderne | script |
 | s07-salle-a-manger.jpg | grande salle à manger | script |
 | s08-cave.jpg | la cave de la résistance | script |
-| s08-message-leila.jpg | le message codé, écrit à la main | idée |
-| s08-carte-trois-routes.jpg | carte : mer, oliviers, nord, usine à l'est | idée |
+| s08-message-leila.jpg | le message codé, écrit à la main | choisi |
+| s08-carte-trois-routes.jpg | carte : mer, oliviers, nord, usine à l'est | choisi |
 | s09-salle-operations.jpg | salle des opérations | script |
 | s10-5-un-jour-plus-tot.jpg | « UN JOUR PLUS TÔT », blanc sur noir | script |
 | s10-5-bureau-bibi.jpg | le bureau de Bibi | script |
-| s11-bataille.jpg | ruines, fumée, très sombre | idée |
+| s11-bataille.jpg | ruines, fumée, très sombre | choisi |
 | blanc.png | image entièrement blanche (le flash) | script |
 | s12-lumiere-froide.jpg | lumière froide bleu-gris, sombre | script |
 
@@ -271,12 +277,13 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 | pas-course.mp3 | 8 | script |
 | ala-3ahdi-ala-dini.mp3 | 10 | script |
 | telephone.mp3 | 10.5 | script |
-| bip-faible.wav | 10.5 (idée), 11 | script |
+| bip-faible.wav | 10.5, 11 | script |
 | combat.mp3 | 11 | script |
 | electricite.mp3 | 11 | script |
 | bips-acceleres.wav | 11 | script |
 | explosion.mp3 | 11 | script |
-| musique-accueil.mp3, coup-sec.wav, acouphene.mp3, musique-finale.mp3 | 0, 9, 11, 13 | idée |
+| musique-accueil.mp3, coup-sec.wav, musique-finale.mp3 | 0, 9, 13 | choisi |
+| acouphene.mp3 (option, pas dans le spectacle) | 11 | idée |
 
 ### Voix à enregistrer — dans `show/media/sounds/`
 
@@ -299,5 +306,4 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 ## Points à décider
 
 - **Qui tient la régie pendant le spectacle ?** Amine joue Ezzedine.
-- Les cues `idée` : on les garde ou on les supprime ?
 - Le délai « à régler » du Humvee (scène 3) se cale pendant la répétition technique.

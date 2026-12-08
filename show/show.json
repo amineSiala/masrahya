@@ -20,7 +20,7 @@
         {
           "id": "cu-0-1",
           "note": "accueil",
-          "trigger": "(idée) entrée du public",
+          "trigger": "entrée du public",
           "actions": [
             {
               "id": "ac-0-1a",
@@ -494,7 +494,7 @@
         {
           "id": "cu-8-2",
           "note": "message",
-          "trigger": "(idée) Ezzedine va vers le public et lit",
+          "trigger": "Ezzedine va vers le public et lit",
           "actions": [
             {
               "id": "ac-8-2a",
@@ -509,7 +509,7 @@
         {
           "id": "cu-8-3",
           "note": "carte",
-          "trigger": "(idée) « On attaque la livraison, sur les trois routes. »",
+          "trigger": "« On attaque la livraison, sur les trois routes. »",
           "actions": [
             {
               "id": "ac-8-3a",
@@ -547,7 +547,7 @@
         {
           "id": "cu-9-1",
           "note": "coupure",
-          "trigger": "(idée) Bibi : « …Arrive au résultat ! »",
+          "trigger": "Bibi : « …Arrive au résultat ! »",
           "actions": [
             {
               "id": "ac-9-1a",
@@ -597,7 +597,7 @@
         {
           "id": "cu-10-2",
           "note": "fin",
-          "trigger": "(idée) fin de la fête (au choix de la mise en scène)",
+          "trigger": "fin de la fête (au choix de la mise en scène)",
           "actions": [
             {
               "id": "ac-10-2a",
@@ -675,7 +675,7 @@
         {
           "id": "cu-10-5-4",
           "note": "fin + bip",
-          "trigger": "(idée) « …Celui qui fait bip. »",
+          "trigger": "« …Celui qui fait bip. »",
           "actions": [
             {
               "id": "ac-10-5-4a",
@@ -947,7 +947,7 @@
         {
           "id": "cu-12-2",
           "note": "musique finale",
-          "trigger": "(idée) Leila plante le drapeau",
+          "trigger": "Leila plante le drapeau",
           "actions": [
             {
               "id": "ac-12-2a",
@@ -977,7 +977,7 @@
         {
           "id": "cu-12-4",
           "note": "saluts",
-          "trigger": "(idée) les comédiens reviennent saluer",
+          "trigger": "les comédiens reviennent saluer",
           "actions": [
             {
               "id": "ac-12-4a",

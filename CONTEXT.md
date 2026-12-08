@@ -282,10 +282,18 @@ masrahiya/
 - Background sounds under dialogue start at volume = 10^((−26 − I)/20), where I is the file's loudness in LUFS (about −26 LUFS as heard); they are then set by ear at the tech rehearsal.
 - Music loops are cut on the music (whole phrases or bars) so the loop point can't be heard.
 
+### All media complete (8 Dec 2026)
+
+- Every file the show references now exists (48 files). The missing ones were made with ElevenLabs (sound effects, music, the message, the map and the ruins) or built exactly in code (white flash, cold light, title cards, the two beep files).
+- The cues marked `idée` in CONDUITE.md are all kept; their "(idée)" prefix is gone from the tops.
+- `bips-acceleres.wav` is built to stop at 2.45 s so the explosion and flash at +2.5 s follow it directly; generated sounds have their leading silence cut for the same reason.
+- Generated sounds are loudness-normalized (voices and one-shots −16 to −12 LUFS, background loops −20 LUFS) before the cue volumes apply.
+- `acouphene.mp3` stays an unused option (not in show.json).
+
 ## 14. Open points
 
 - **Who runs the Régie during performances?** (Amine is on stage.)
-- The cues marked `idée` in CONDUITE.md: keep or delete?
+- « Ala 3ahdi ala dini » (scene 10) is a placeholder: an original victory march. The real song goes in `show/media/sounds/` under the same name.
 - The Humvee delay in scene 3 (marked "à régler") gets tuned in the tech rehearsal.
 - The projector resolution is unknown, so 1920×1080 images are a safe bet.
 - Sound routing at the venue (laptop jack, mixer or HDMI): pick it in Réglages on the night.
@@ -295,7 +303,7 @@ masrahiya/
 - Laptop on mains power. Windows "Ne pas déranger" / "Assistant de concentration" on, notifications off.
 - Win+P → Étendre. Projector at its native resolution.
 - `show/fichiers-manquants.txt` is empty, and "Vérifier le spectacle" shows no ⚠.
-- The 5 voices are recorded and named as in CONDUITE.md.
+- The 5 voices exist (ElevenLabs takes since 8 Dec; replace them with real recordings under the same names if wanted).
 - Tech rehearsal: fire every cue once with the operator, and set the volumes with the real speakers (explosion!).
 - Print CONDUITE.md for the operator.
 - Copy the whole `masrahiya` folder to a USB stick as a backup.
