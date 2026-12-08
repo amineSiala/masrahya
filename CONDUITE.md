@@ -169,8 +169,11 @@ Image de scène : `s08-cave.jpg` — la même cave.
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | chanson | Tous : « Falastine horra ! » | Son `ala-3ahdi-ala-dini.mp3` · garder · 100 % | script |
+| 1 | chansons | Tous : « Falastine horra ! » | Son `s10-ala-3ahdi.wav` · garder · 100 % · Son `s10-falastine.wav` · +5 s · garder · 50 % | choisi |
 | 2 | fin | fin de la fête (au choix de la mise en scène) | Arrêter gardés · 4 s · Noir · 4 s | choisi |
+
+- Un seul clic lance les deux chansons. « Ala 3ahdi ala dini » démarre fort. À +5 s, la chanson de l'équipe (`falastine_song.mp3`, 12,5 s) arrive et domine : « Ala 3ahdi » descend à 10 % en 1 s. Quand la chanson de l'équipe finit (fondu de 1,5 s, vers +17,5 s), « Ala 3ahdi » remonte à pleine puissance en même temps, jusqu'au cue 2 (fin).
+- La baisse à 10 % et la remontée sont faites dans le fichier `s10-ala-3ahdi.wav` (copie de `ala-3ahdi-ala-dini.mp3`), car l'application ne sait pas changer le volume d'un son qui joue. `s10-falastine.wav` est `files/scene 10/sounds/falastine_song.mp3` avec un fondu de sortie de 1,5 s (il finissait net). Il part à 50 %, car il est enregistré fort : à régler à la répétition.
 
 ## 10.5 · Un jour plus tôt — option Auto
 
@@ -179,11 +182,10 @@ Image de scène : `s10-5-bureau-bibi.jpg` — le bureau de Bibi.
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
 | 1 | panneau | ouverture de la scène (Auto) | Image `s10-5-un-jour-plus-tot.jpg` (texte blanc sur noir) · fondu 0,5 s · Son `voix-un-jour-plus-tot.mp3` · +0,5 s | script |
-| 2 | téléphone | Bibi fait les cent pas, rouge de colère | Son `telephone.mp3` · boucle | script |
-| 3 | décroche | Bibi décroche : « Quoi ?! » | (vide) | script |
-| 4 | fin + bip | « …Celui qui fait bip. » | Noir · 1 s · Son `bip-faible.wav` · +1,5 s | choisi |
+| 2 | téléphone | Bibi fait les cent pas, rouge de colère | Son `telephone.mp3` (une sonnerie, ≈ 3 s) | script |
+| 3 | fin + bip | « …Celui qui fait bip. » | Noir · 1 s · Son `bip-faible.wav` · +1,5 s | choisi |
 
-Le cue 2 efface le panneau, et le bureau apparaît.
+Le cue 2 efface le panneau, et le bureau apparaît. Le téléphone sonne une seule fois et s'arrête tout seul : Bibi décroche quand il veut, il n'y a plus de cue « décroche » (8 déc.).
 
 - L'image vient de `files/scene 10.5/image/` (photo WhatsApp du 6 déc.) : une salle de commandement (cartes, écran de bataille, drapeaux israéliens). Elle sert aussi en scène 9.
 
@@ -217,12 +219,13 @@ Image de scène : **aucune** (noir), pour « Un long silence dans le noir. »
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
 | 1 | lumière froide | après le long silence (≈ 5–8 s) | Image `s12-lumiere-froide.jpg` (bleu-gris, sombre) · fondu 8 s · garder | script |
-| 2 | musique triste | Leila : « Maman ! Papa ! » (elle voit ses parents par terre, elle va pleurer) | Son `musique-finale.mp3` · fondu 4 s · garder · 70 % | choisi |
-| 3 | slogan | Leila se relève, au centre : « Ils peuvent prendre nos maisons… » | Arrêter gardés : seulement la musique triste · 5 s | choisi |
+| 2 | musique triste | Leila : « Maman ! Papa ! » (elle voit ses parents par terre, elle va pleurer) | Son `musique-finale.mp3` · fondu 4 s · garder · 70 % · Image `s11-bataille.jpg` (les ruines de la scène 11) · fondu 4 s · garder | choisi |
+| 3 | slogan + discours | Leila se relève, au centre : « Ils peuvent prendre nos maisons… » | Arrêter gardés : seulement la musique triste · 5 s · Son `s13-abou-oubaida.wav` (discours, 1 min 51) · 100 % | choisi |
 | 4 | chanson + noir | Leila, face au public : « Vive la Palestine » | Son `leve-palestina.mp3` (« Leve Palestina ») · garder · 50 % · Noir · 2 s | choisi |
-| 5 | saluts | les comédiens reviennent saluer (la chanson continue) | Image `s00-titre.jpg` · fondu 2 s | choisi |
+| 5 | saluts | les comédiens reviennent saluer (la chanson continue) | Image `s13-titre-fin.jpg` (« La Paix de Bibi » + « Le sacrifice au sein d’un monde d’hypocrisie ») · fondu 2 s | choisi |
 
-- Scène 13, voulu par l'équipe (8 déc.) : la musique triste accompagne Leila qui pleure sur ses parents. Elle s'efface en 5 s quand Leila se relève pour le slogan, qui est dit dans le silence. La lumière froide reste. Sur « Vive la Palestine », la chanson part et le projecteur passe au noir ; la chanson continue pendant les saluts, jusqu'à STOP.
+- Scène 13, voulu par l'équipe (8 déc.) : la musique triste accompagne Leila qui pleure sur ses parents. Avec elle, les ruines de la scène 11 remplacent la lumière froide (fondu 4 s). Quand Leila se relève, la musique s'efface en 5 s et le discours d'Abou Obeida part (1 min 51). Les ruines restent jusqu'au noir. Sur « Vive la Palestine », la chanson part et le projecteur passe au noir ; la chanson continue pendant les saluts, jusqu'à STOP. Si le discours joue encore, il s'efface en 1 s.
+- `s13-abou-oubaida.wav` : extrait de `files/scene 13/sounds/abou_oubaida.mp3`, de 19:46 à 21:37 (coupé dans les silences, à 19:46,30 et 21:37,48), mis au niveau des autres voix.
 
 Avec l'option Continuer, la fin de l'explosion et l'acouphène du cue 7 de la scène 11 (s'il est utilisé) continue dans le silence.
 
@@ -233,16 +236,18 @@ Avec l'option Continuer, la fin de l'explosion et l'acouphène du cue 7 de la sc
 **8 déc. 2026 : tout est prêt.** Plus aucun fichier ne manque (`show/fichiers-manquants.txt` est vide). D'où viennent les fichiers :
 
 - **Faits avec ElevenLabs** (originaux bruts dans `files/elevenlabs/`, les autres prises sur la page ElevenLabs « La Paix de Bibi – voix ») : `toc-toc.wav`, `pas-course.mp3`, `coup-sec.wav`, `telephone.mp3`, `combat.mp3`, `electricite.mp3`, `explosion.mp3`, `musique-accueil.mp3`, `musique-finale.mp3`, `ala-3ahdi-ala-dini.mp3`, `s08-message-leila.jpg`, `s08-carte-trois-routes.jpg`, `s11-bataille.jpg`.
-- **Fabriqués exactement** (pas d'IA) : `blanc.png`, `s12-lumiere-froide.jpg`, `s10-5-un-jour-plus-tot.jpg`, `s00-titre.jpg`, `bip-faible.wav`, `bips-acceleres.wav` (les bips accélèrent pendant 2,45 s et s'arrêtent juste avant l'explosion, à +2,5 s).
+- **Fabriqués exactement** (pas d'IA) : `blanc.png`, `s12-lumiere-froide.jpg`, `s10-5-un-jour-plus-tot.jpg`, `s00-titre.jpg`, `s13-titre-fin.jpg`, `bip-faible.wav`, `bips-acceleres.wav` (les bips accélèrent pendant 2,45 s et s'arrêtent juste avant l'explosion, à +2,5 s).
 - `leve-palestina.mp3` : « Leve Palestina » (Kofia, remix), fourni par l'équipe, 3 min 38. Il est fort : il part à 50 %, à régler à la répétition.
-- ⚠ **`ala-3ahdi-ala-dini.mp3` n'est pas la vraie chanson** : c'est une marche de victoire originale (darbouka, chœur), en attendant. Déposer la vraie chanson sous ce même nom dans `show/media/sounds/` pour la remplacer.
-- Préparation : silence du début coupé (l'explosion tombe pile sur le flash), volumes harmonisés, boucles sans coupure pour `combat.mp3` (≈ 56 s), `telephone.mp3` (≈ 45 s) et `musique-accueil.mp3` (≈ 54 s). Les volumes se règlent encore à la répétition technique.
+- ⚠ **`ala-3ahdi-ala-dini.mp3` n'est pas la vraie chanson** : c'est une marche de victoire originale (darbouka, chœur), en attendant. La scène 10 joue sa copie `s10-ala-3ahdi.wav` (baissée à 10 % pendant la chanson de l'équipe) : pour mettre la vraie chanson, il faut refaire cette copie à partir d'elle (demander à Claude Code).
+- `s10-falastine.wav` : la chanson de l'équipe pour la scène 10 (`files/scene 10/sounds/falastine_song.mp3`, 12,5 s). Elle est forte : elle part à 50 %.
+- Préparation : silence du début coupé (l'explosion tombe pile sur le flash), volumes harmonisés, boucles sans coupure pour `combat.mp3` (≈ 56 s) et `musique-accueil.mp3` (≈ 54 s). `telephone.mp3` est une seule sonnerie (≈ 3 s, avec un fondu de sortie). Les volumes se règlent encore à la répétition technique.
 
 ### Images — JPG 1920×1080, dans `show/media/images/`
 
 | Fichier | Contenu | Src |
 |---|---|---|
 | s00-titre.jpg | l'affiche « La Paix de Bibi » | choisi |
+| s13-titre-fin.jpg | l'affiche de la fin : « La Paix de Bibi » + « Le sacrifice au sein d’un monde d’hypocrisie » | équipe |
 | s01-maison.jpg | intérieur d'une petite maison à Gaza | script |
 | s02-salle-de-presse.jpg | salle de presse, pupitre, drapeau | script |
 | s03-maison-palestinienne.jpg | photo d'une maison palestinienne | script |
@@ -256,7 +261,7 @@ Avec l'option Continuer, la fin de l'explosion et l'acouphène du cue 7 de la sc
 | s09-salle-operations.jpg | salle des opérations | script |
 | s10-5-un-jour-plus-tot.jpg | « UN JOUR PLUS TÔT », blanc sur noir | script |
 | s10-5-bureau-bibi.jpg | le bureau de Bibi | script |
-| s11-bataille.jpg | ruines, fumée, très sombre | choisi |
+| s11-bataille.jpg | ruines, fumée, très sombre (scènes 11 et 12–13) | choisi |
 | blanc.png | image entièrement blanche (le flash) | script |
 | s12-lumiere-froide.jpg | lumière froide bleu-gris, sombre | script |
 
@@ -277,7 +282,7 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 | toc-toc.wav | 7 | script |
 | radio-gresillement.wav | 11 | script |
 | talkie-gresillement.wav | 5, 11 | script |
-| ala-3ahdi-ala-dini.mp3 | 10 | script |
+| s10-ala-3ahdi.wav (fait à partir de ala-3ahdi-ala-dini.mp3), s10-falastine.wav | 10 | choisi |
 | telephone.mp3 | 10.5 | script |
 | bip-faible.wav | 10.5, 11 | script |
 | combat.mp3 | 11 | script |
@@ -286,6 +291,7 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 | explosion.mp3 | 11 | script |
 | musique-accueil.mp3, coup-sec.wav, musique-finale.mp3 | 0, 9, 13 | choisi |
 | leve-palestina.mp3 | 13 | équipe |
+| s13-abou-oubaida.wav | 13 | équipe |
 | acouphene.mp3 (option, pas dans le spectacle) | 11 | idée |
 
 ### Voix à enregistrer — dans `show/media/sounds/`

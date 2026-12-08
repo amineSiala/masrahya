@@ -4,7 +4,7 @@
   "settings": {
     "stopFadeSec": 1,
     "imageFit": "contain",
-    "masterVolume": 1,
+    "masterVolume": 0.91,
     "audioOutputDeviceId": "default",
     "outputDisplayId": null
   },
@@ -528,16 +528,26 @@
       "cues": [
         {
           "id": "cu-10-1",
-          "note": "chanson",
+          "note": "chansons",
           "trigger": "Tous : « Falastine horra ! »",
           "actions": [
             {
               "id": "ac-10-1a",
               "type": "sound",
-              "file": "media/sounds/ala-3ahdi-ala-dini.mp3",
+              "file": "media/sounds/s10-ala-3ahdi.wav",
               "keep": true,
               "volume": 1,
               "delaySec": 0,
+              "fadeInSec": 0,
+              "loop": false
+            },
+            {
+              "id": "ac-10-1b",
+              "type": "sound",
+              "file": "media/sounds/s10-falastine.wav",
+              "keep": true,
+              "volume": 0.5,
+              "delaySec": 5,
               "fadeInSec": 0,
               "loop": false
             }
@@ -607,19 +617,13 @@
               "id": "ac-10-5-2a",
               "type": "sound",
               "file": "media/sounds/telephone.mp3",
-              "loop": true,
+              "loop": false,
               "delaySec": 0,
               "volume": 1,
               "fadeInSec": 0,
               "keep": false
             }
           ]
-        },
-        {
-          "id": "cu-10-5-3",
-          "note": "décroche",
-          "trigger": "Bibi décroche : « Quoi ?! »",
-          "actions": []
         },
         {
           "id": "cu-10-5-4",
@@ -907,12 +911,20 @@
               "volume": 0.7,
               "delaySec": 0,
               "loop": false
+            },
+            {
+              "id": "ac-12-2b",
+              "type": "image",
+              "file": "media/images/s11-bataille.jpg",
+              "fadeInSec": 4,
+              "delaySec": 0,
+              "keep": true
             }
           ]
         },
         {
           "id": "cu-12-3",
-          "note": "slogan",
+          "note": "slogan + discours",
           "trigger": "Leila se relève, au centre : « Ils peuvent prendre nos maisons… »",
           "actions": [
             {
@@ -921,6 +933,16 @@
               "target": "ac-12-2a",
               "fadeSec": 5,
               "delaySec": 0
+            },
+            {
+              "id": "ac-12-3b",
+              "type": "sound",
+              "file": "media/sounds/s13-abou-oubaida.wav",
+              "volume": 1,
+              "delaySec": 0,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
@@ -955,7 +977,7 @@
             {
               "id": "ac-12-5a",
               "type": "image",
-              "file": "media/images/s00-titre.jpg",
+              "file": "media/images/s13-titre-fin.jpg",
               "fadeInSec": 2,
               "delaySec": 0,
               "keep": false

@@ -37,10 +37,10 @@ We are building a minimal desktop **cue player**. The operator opens a scene, an
 | 7 | Le dîner | grand dining room | dinner music loop; knock at the door |
 | 8 | Le message | resistance cellar | Leila's handwritten message and a map of the 3 routes (ideas); noir |
 | 9 | La salle des opérations | operations room (same picture as 10.5) | cliffhanger cut to black (idea) |
-| 10 | La victoire | the cellar | the song « Ala 3ahdi ala dini » |
+| 10 | La victoire | the cellar | the song « Ala 3ahdi ala dini », with the team's song over it at +5 s |
 | 10.5 | Un jour plus tôt | Bibi's office | "UN JOUR PLUS TÔT" card (an image), phone ringing |
 | 11 | La paix au Moyen-Orient | ruins, smoke | combat loop, Bibi's calm radio voice, cut to the cellar, electric shocks ×2, faint beep, accelerating beeps → **white flash + explosion → total black**, then Leila's voice ×2 on the talkie in the dark |
-| 12–13 | La paix de Bibi · Le drapeau | none (black), then a slow cold light | long silence; sad music while Leila cries; the slogan in silence; « Vive la Palestine » song + noir; curtain call |
+| 12–13 | La paix de Bibi · Le drapeau | none (black), then a slow cold light, then the scene 11 ruins | long silence; sad music while Leila cries; Abou Obeida's speech at the slogan; « Vive la Palestine » song + noir; curtain call |
 
 Scenes 12 and 13 are one app scene because there is no blackout between them. The 5 recorded voices, and who records each one, are listed in CONDUITE.md under "Voix à enregistrer".
 
@@ -99,7 +99,7 @@ Scenes 12 and 13 are one app scene because there is no blackout between them. Th
 9. **Double-click guard:** a second click on the same cue within 1 s is ignored. LANCER ignores clicks within 1 s of any cue firing.
 10. **Nothing fires by itself**, except the delayed actions of the cue you clicked, and the scene option "Lancer le cue 1 à l'ouverture".
 11. **Pictures:** each new image/video replaces the current picture with a crossfade. If the picture to show is already on screen (same file), it stays untouched (no flicker).
-12. **Empty cues are valid:** a cue with no actions just clears (rule 1). Example: in scene 10.5, Bibi picks up the phone and the ringing stops.
+12. **Empty cues are valid:** a cue with no actions just clears (rule 1). Example: a cue that only stops what is playing when an actor does something.
 
 ## 8. What a cue can do
 
@@ -222,7 +222,7 @@ masrahiya/
 
 - Amine is on stage as Ezzedine → each cue gets a top, plus the PROCHAIN panel, the LANCER button, and show mode by default.
 - "Garder" now also works for pictures: in scene 11, the cellar image has to stay during the electric-shock, beep and voice cues.
-- Empty cues are allowed (scene 10.5: Bibi picks up the phone and the ringing stops).
+- Empty cues are allowed (scene 10.5 used one when Bibi picked up the phone, until 8 Dec 2026).
 - Scene 2 is Bibi's speech, said live to the audience. Since 8 Dec, one recorded sound plays before it, when the scene opens. The door only breaks in scene 3.
 - A scene image can be "none" (scene 12 starts in the dark).
 - A scene label is free text ("10.5", "12–13"); scenes 12 and 13 are one app scene.
@@ -297,17 +297,26 @@ masrahiya/
 - `bips-acceleres.wav` is built to stop at 2.45 s so the explosion and flash at +2.5 s follow it directly; generated sounds have their leading silence cut for the same reason.
 - Generated sounds are loudness-normalized (voices and one-shots −16 to −12 LUFS, background loops −20 LUFS) before the cue volumes apply.
 - `acouphene.mp3` stays an unused option (not in show.json).
+- `voix-un-jour-plus-tot.mp3` (scene 10.5) was 11 dB quieter than the other voices (−27 LUFS); it was raised to −16.6 LUFS, Leila's level, with a limiter on the peaks (8 Dec 2026). A new take under that name must be normalized the same way.
+- Scene 10.5: the phone rings **once** (`telephone.mp3` is now one ring, ≈ 3 s, cut from the ElevenLabs original at the old loop's level, with a fade-out) and stops by itself. The empty « décroche » cue is removed, so « fin + bip » is cue 3 (8 Dec 2026).
 
 ### Scene 13, from the team (8 Dec 2026)
 
 - Sad music (`musique-finale.mp3`) starts on « Maman ! Papa ! » while Leila cries over her parents.
-- When she stands for the slogan (« Ils peuvent prendre nos maisons… »), cue 3 fades out **only that music** (a stop-kept action targeted at it), so the kept cold light stays and the slogan is said in silence.
+- When she stands for the slogan (« Ils peuvent prendre nos maisons… »), cue 3 fades out **only that music** (a stop-kept action targeted at it), so the kept picture stays.
+- Since 8 Dec 2026 (later): the sad music cue also crossfades the projector from the cold light to the scene 11 ruins (`s11-bataille.jpg`, 4 s, kept until the noir of cue 4). Cue 3 also plays an excerpt of Abou Obeida's speech, `s13-abou-oubaida.wav` (1:51, from 19:46 to 21:37 of `files/scene 13/sounds/abou_oubaida.mp3`, cut in its silences, −16 LUFS), so the slogan is no longer in silence. It is not kept: cue 4 fades it out in 1 s if it is still playing.
+- The bows (cue 5) show `s13-titre-fin.jpg`: the title in the poster's style (Georgia Bold capitals, white and red, same dark-red vignette), all lines the same size: « LA PAIX DE BIBI » on one line, the thin rule, then « LE SACRIFICE AU SEIN / D’UN MONDE D’HYPOCRISIE » as big as the title. Scene 0 keeps the original poster.
 - On « Vive la Palestine », cue 4 starts `leve-palestina.mp3` (kept; « Leve Palestina » by Kofia, Mincer's War Remix, supplied by the team, at 50 % because it is mastered loud) and fades the projector to black; the song carries the bows (cue 5).
+
+### Scene 10, from the team (8 Dec 2026)
+
+- Cue 1 (« Falastine horra ! ») plays « Ala 3ahdi ala dini » and, at +5 s, the team's song (`files/scene 10/sounds/falastine_song.mp3`, 12.5 s, once). While the team's song plays it dominates: « Ala 3ahdi » drops to 10 % (1 s fade at +5 s), then comes back to full as the team's song fades out (+16 to +17.5 s). Both are kept until cue 2 (fin).
+- The engine cannot change a playing sound's volume, so the dip is baked into a copy, `s10-ala-3ahdi.wav`. The team's song becomes `s10-falastine.wav` (1.5 s fade-out added, since it ended abruptly) and plays at 50 %, because it is mastered about 6 dB louder.
 
 ## 14. Open points
 
 - **Who runs the Régie during performances?** (Amine is on stage.)
-- « Ala 3ahdi ala dini » (scene 10) is a placeholder: an original victory march. The real song goes in `show/media/sounds/` under the same name.
+- « Ala 3ahdi ala dini » (scene 10) is a placeholder: an original victory march. Scene 10 plays its ducked copy `s10-ala-3ahdi.wav`, so a real song must be rebuilt into that copy (same dip at +5 s, back up at +16 s).
 - The Humvee delay in scene 3 (marked "à régler") gets tuned in the tech rehearsal.
 - The projector resolution is unknown, so 1920×1080 images are a safe bet.
 - Sound routing at the venue (laptop jack, mixer or HDMI): pick it in Réglages on the night.
