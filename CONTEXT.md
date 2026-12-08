@@ -28,13 +28,13 @@ We are building a minimal desktop **cue player**. The operator opens a scene, an
 | App scene | Script | Projector (scene image) | Main sound / visual cues |
 |---|---|---|---|
 | 0 | Accueil (idea) | title poster | pre-show music |
-| 1 | La maison | small house in Gaza | distant drone, knocks, radio static + long beep + recorded "ANNONCE SPÉCIALE", noir |
-| 2 | Le discours | press room | Bibi's speech, said live to the audience (nothing recorded, no sound effects); noir at the end |
-| 3 | La descente | Palestinian house | helicopter + drones at +10 s (kept), Humvee & soldiers, door break, slow fade |
-| 4 | La chaise | concrete cell | neon hum (idea) |
-| 5 | L'attente | the house at night | walkie-talkie crackle + recorded voice |
-| 6 | Chez Zev | modern apartment | soft music (idea) |
-| 7 | Le dîner | grand dining room | knock at the door; dinner music (idea) |
+| 1 | La maison | small house in Gaza (one image for the whole scene) | very low helicopter loop; knock done live; one click: FM radio → warning → recorded "ANNONCE SPÉCIALE" → noir |
+| 2 | Le discours | press room | a sound before the speech (starts with the scene); the speech itself is said live; noir at the end |
+| 3 | La descente | Palestinian house (the scene 1 picture) | helicopter at +10 s (builds up, then loops, kept); explosion + heartbeat on « Restez près de moi ! »; slow fade |
+| 4 | La chaise | concrete cell | quiet music loop |
+| 5 | L'attente | the house at night | a song, softly, looping; walkie-talkie crackle + recorded voice |
+| 6 | Chez Zev | modern apartment | soft music loop |
+| 7 | Le dîner | grand dining room (picture not provided yet) | dinner music loop; knock at the door |
 | 8 | Le message | resistance cellar | running footsteps; Leila's handwritten message and a map of the 3 routes (ideas); noir |
 | 9 | La salle des opérations | operations room | cliffhanger cut to black (idea) |
 | 10 | La victoire | the cellar | the song « Ala 3ahdi ala dini » |
@@ -167,6 +167,7 @@ masrahiya/
 ├─ CLAUDE.md         created by Claude Code; imports this file
 ├─ lancer.bat        double-click to start the show
 ├─ app/              Electron source code
+├─ files/            raw material per scene (context.md brief + image/ + sounds/), turned into show/media/
 └─ show/             the show itself (copy masrahiya/ to a USB stick and it runs elsewhere)
    ├─ show.json
    ├─ fichiers-manquants.txt   media still missing (regenerated automatically)
@@ -222,7 +223,7 @@ masrahiya/
 - Amine is on stage as Ezzedine → each cue gets a top, plus the PROCHAIN panel, the LANCER button, and show mode by default.
 - "Garder" now also works for pictures: in scene 11, the cellar image has to stay during the electric-shock, beep and voice cues.
 - Empty cues are allowed (scene 10.5: Bibi picks up the phone and the ringing stops).
-- Scene 2 is only Bibi's speech, said live to the audience: nothing recorded and no sound effects. The door only breaks in scene 3.
+- Scene 2 is Bibi's speech, said live to the audience. Since 8 Dec, one recorded sound plays before it, when the scene opens. The door only breaks in scene 3.
 - A scene image can be "none" (scene 12 starts in the dark).
 - A scene label is free text ("10.5", "12–13"); scenes 12 and 13 are one app scene.
 - The show is seeded from CONDUITE.md, and media files are matched by name. `show/fichiers-manquants.txt` doubles as the shopping list.
@@ -231,7 +232,7 @@ masrahiya/
 
 - STOP + NOIR are always visible; Esc = STOP.
 - Opening a scene stops kept items too, unless the scene ticks "Laisser continuer les éléments gardés".
-- "Lancer le cue 1 à l'ouverture" is on for scenes 3, 10.5 and 11.
+- "Lancer le cue 1 à l'ouverture" is on for scenes 2, 3, 10.5 and 11.
 - The NOIR button is separate from the "Fondu au noir" action, and manual only.
 - Cue number = position in the scene, so adding or moving a cue renumbers the others.
 - Images are shown whole (black bars if the ratio differs); a "Remplir l'écran" option is in the settings.
@@ -251,6 +252,28 @@ masrahiya/
 - The Projecteur window stays always on top on the external screen (above the Windows taskbar). When a screen is plugged in, the output moves there by itself; when it is unplugged, it becomes a small test window so it never covers the Régie. "Projecteur ⟳" forces it back.
 - `lancer.bat` starts Electron directly and closes its console window, so closing a console can't kill the show.
 - The final music of scene 12–13 (kept) plays through the noir and the bows until STOP: no extra cue was invented.
+
+### Scene 1, from `files/secne 1/` (8 Dec 2026)
+
+- Two buttons. **1 · hélico**: a very low helicopter loop (25 %, kept). **2 · radio → noir**: one click runs the FM radio (fading out from 7 to 9 s under the warning), the warning at +7 s, the recorded announcement at +13.9 s, then at +24.1 s (5 s after the announcement) the helicopter stops and the projector fades to black.
+- The knock at the door is done live. Qassam's photo is dropped: the scene image stays for the whole scene.
+- After the noir, the operator opens scene 2 with LANCER: a scene never opens by itself.
+
+### Scenes 2–7, from `files/scene 2` … `files/scene 7` (8 Dec 2026)
+
+- Each scene gets the picture from its folder as its scene image. Scene 7 has no picture yet, so its projector stays black.
+- **Scene 2:** `bibi_before_speach.mp3` starts by itself when the scene opens and plays once (a 2 s fade was added at its end). Then the existing noir cue.
+- **Scene 3:** `s03.mp3` is a full sequence: helicopter approach, bang, hovering, explosion, heartbeat. It replaces the planned helicopter, drones and Humvee. Cue 1 (auto) plays the build-up at +10 s, then a seamless helicopter loop. Cue 2 (« Restez près de moi ! ») stops the helicopter and plays the explosion + heartbeat, instead of a door sound. There is no Humvee sound, so the mother's « Qui est-ce ?! » is set in rehearsal.
+- **Scenes 4, 5, 6, 7:** the folder's sound is cue 1, looping quietly under the dialogue (kept) until the scene's end cue fades it out with the noir. In scene 5 it is a song, and it replaces the planned night ambience.
+- The end cues of scenes 4–7 are now decided, not ideas.
+
+### Defaults added while preparing the scenes
+
+- Playing only part of a sound ("the first 7 seconds") is done with a trimmed copy of the file, not with an engine feature.
+- A short ambience that loops is turned into a longer crossfaded loop file (≈ 50 s): the Projecteur loops with the audio element, which leaves a gap or a click at the loop point of a short file.
+- Files made from `files/` get a scene prefix (`s01-…`) whenever their name could match another scene's file: names match across folders and extensions, so a plain `helicoptere.wav` would also be played in scene 3. Recorded voices keep their names from CONDUITE.md.
+- Background sounds under dialogue start at volume = 10^((−26 − I)/20), where I is the file's loudness in LUFS (about −26 LUFS as heard); they are then set by ear at the tech rehearsal.
+- Music loops are cut on the music (whole phrases or bars) so the loop point can't be heard.
 
 ## 14. Open points
 

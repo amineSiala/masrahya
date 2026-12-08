@@ -27,7 +27,10 @@
               "type": "sound",
               "file": "media/sounds/musique-accueil.mp3",
               "loop": true,
-              "volume": 0.6
+              "volume": 0.6,
+              "delaySec": 0,
+              "fadeInSec": 0,
+              "keep": false
             }
           ]
         }
@@ -43,83 +46,67 @@
       "cues": [
         {
           "id": "cu-1-1",
-          "note": "drone",
+          "note": "hélico",
           "trigger": "la lumière monte (début de scène)",
           "actions": [
             {
               "id": "ac-1-1a",
               "type": "sound",
-              "file": "media/sounds/drone-lointain.mp3",
+              "file": "media/sounds/s01-helicoptere.wav",
               "loop": true,
               "keep": true,
-              "volume": 0.4,
-              "fadeInSec": 3
+              "volume": 0.25,
+              "fadeInSec": 3,
+              "delaySec": 0
             }
           ]
         },
         {
           "id": "cu-1-2",
-          "note": "Qassam",
-          "trigger": "(idée) Om-Qassam prend la photo de Qassam",
+          "note": "radio → noir",
+          "trigger": "Leila allume la radio (ensuite tout s’enchaîne seul, jusqu’au noir)",
           "actions": [
             {
               "id": "ac-1-2a",
-              "type": "image",
-              "file": "media/images/s01-qassam.jpg",
-              "fadeInSec": 2
-            }
-          ]
-        },
-        {
-          "id": "cu-1-3",
-          "note": "toc toc",
-          "trigger": "après « …je n'ai rien à lui donner. Rien. » (larmes)",
-          "actions": [
-            {
-              "id": "ac-1-3a",
               "type": "sound",
-              "file": "media/sounds/toc-toc.wav"
-            }
-          ]
-        },
-        {
-          "id": "cu-1-4",
-          "note": "radio",
-          "trigger": "Leila allume la radio",
-          "actions": [
-            {
-              "id": "ac-1-4a",
-              "type": "sound",
-              "file": "media/sounds/radio-gresillement.wav"
+              "file": "media/sounds/s01-radio-fm.wav",
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             },
             {
-              "id": "ac-1-4b",
+              "id": "ac-1-2b",
               "type": "sound",
-              "file": "media/sounds/bip-long.wav",
-              "delaySec": 2
+              "file": "media/sounds/s01-alerte.mp3",
+              "delaySec": 7,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             },
             {
-              "id": "ac-1-4c",
+              "id": "ac-1-2c",
               "type": "sound",
-              "file": "media/sounds/annonce-speciale.mp3",
-              "delaySec": 4
-            }
-          ]
-        },
-        {
-          "id": "cu-1-5",
-          "note": "noir",
-          "trigger": "après « Restez à l'écoute. » (personne ne bouge)",
-          "actions": [
+              "file": "media/sounds/annonce-speciale.wav",
+              "delaySec": 13.9,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
+            },
             {
-              "id": "ac-1-5a",
+              "id": "ac-1-2d",
               "type": "stopKept",
               "target": "all",
+              "delaySec": 24.1,
               "fadeSec": 2
             },
             {
-              "id": "ac-1-5b",
+              "id": "ac-1-2e",
               "type": "fadeToBlack",
+              "delaySec": 24.1,
               "fadeSec": 2
             }
           ]
@@ -131,9 +118,22 @@
       "label": "2",
       "name": "Le discours",
       "image": "media/images/s02-salle-de-presse.jpg",
-      "autoStartFirstCue": false,
+      "autoStartFirstCue": true,
       "letKeptContinue": false,
       "cues": [
+        {
+          "id": "cu-2-0",
+          "note": "avant discours",
+          "trigger": "ouverture de la scène (Auto), avant que Bibi parle",
+          "actions": [
+            {
+              "id": "ac-2-0a",
+              "type": "sound",
+              "file": "media/sounds/s02-avant-discours.wav",
+              "volume": 1
+            }
+          ]
+        },
         {
           "id": "cu-2-1",
           "note": "noir",
@@ -142,7 +142,8 @@
             {
               "id": "ac-2-1a",
               "type": "fadeToBlack",
-              "fadeSec": 1
+              "fadeSec": 1,
+              "delaySec": 0
             }
           ]
         }
@@ -162,41 +163,41 @@
           "trigger": "ouverture de la scène (Auto)",
           "actions": [
             {
-              "id": "ac-3-1a",
+              "id": "ac-3-1d",
               "type": "sound",
-              "file": "media/sounds/helicoptere.mp3",
+              "file": "media/sounds/s03-montee.wav",
               "delaySec": 10,
-              "loop": true,
-              "keep": true,
-              "volume": 0.8
+              "volume": 0.8,
+              "keep": true
             },
             {
-              "id": "ac-3-1b",
+              "id": "ac-3-1e",
               "type": "sound",
-              "file": "media/sounds/drones.mp3",
-              "delaySec": 10,
+              "file": "media/sounds/s03-boucle.wav",
+              "delaySec": 26.4,
+              "fadeInSec": 2,
+              "volume": 0.8,
               "loop": true,
-              "keep": true,
-              "volume": 0.6
-            },
-            {
-              "id": "ac-3-1c",
-              "type": "sound",
-              "file": "media/sounds/humvee-soldats.mp3",
-              "delaySec": 25
+              "keep": true
             }
           ]
         },
         {
           "id": "cu-3-2",
-          "note": "porte",
+          "note": "explosion",
           "trigger": "Le père : « Restez près de moi ! »",
           "actions": [
             {
-              "id": "ac-3-2a",
+              "id": "ac-3-2b",
+              "type": "stopKept",
+              "target": "all",
+              "fadeSec": 0.5
+            },
+            {
+              "id": "ac-3-2c",
               "type": "sound",
-              "file": "media/sounds/porte-cassee.wav",
-              "volume": 1
+              "file": "media/sounds/s03-explosion.wav",
+              "volume": 0.8
             }
           ]
         },
@@ -209,12 +210,14 @@
               "id": "ac-3-3a",
               "type": "stopKept",
               "target": "all",
-              "fadeSec": 6
+              "fadeSec": 6,
+              "delaySec": 0
             },
             {
               "id": "ac-3-3b",
               "type": "fadeToBlack",
-              "fadeSec": 6
+              "fadeSec": 6,
+              "delaySec": 0
             }
           ]
         }
@@ -230,34 +233,37 @@
       "cues": [
         {
           "id": "cu-4-1",
-          "note": "néon",
-          "trigger": "(idée) début de scène",
+          "note": "ambiance",
+          "trigger": "début de scène",
           "actions": [
             {
               "id": "ac-4-1a",
               "type": "sound",
-              "file": "media/sounds/neon.mp3",
+              "file": "media/sounds/s04-ambiance.wav",
               "loop": true,
               "keep": true,
-              "volume": 0.25
+              "volume": 0.15,
+              "fadeInSec": 3
             }
           ]
         },
         {
           "id": "cu-4-2",
           "note": "fin",
-          "trigger": "(idée) Leila : « Très bien… Zev. »",
+          "trigger": "Leila : « Très bien… Zev. »",
           "actions": [
             {
               "id": "ac-4-2a",
               "type": "stopKept",
               "target": "all",
-              "fadeSec": 3
+              "fadeSec": 3,
+              "delaySec": 0
             },
             {
               "id": "ac-4-2b",
               "type": "fadeToBlack",
-              "fadeSec": 3
+              "fadeSec": 3,
+              "delaySec": 0
             }
           ]
         }
@@ -273,16 +279,17 @@
       "cues": [
         {
           "id": "cu-5-1",
-          "note": "nuit",
-          "trigger": "(idée) début de scène",
+          "note": "chanson",
+          "trigger": "début de scène",
           "actions": [
             {
               "id": "ac-5-1a",
               "type": "sound",
-              "file": "media/sounds/nuit.mp3",
+              "file": "media/sounds/s05-chanson.wav",
               "loop": true,
               "keep": true,
-              "volume": 0.3
+              "volume": 0.2,
+              "fadeInSec": 3
             }
           ]
         },
@@ -294,31 +301,42 @@
             {
               "id": "ac-5-2a",
               "type": "sound",
-              "file": "media/sounds/talkie-gresillement.wav"
+              "file": "media/sounds/talkie-gresillement.wav",
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             },
             {
               "id": "ac-5-2b",
               "type": "sound",
               "file": "media/sounds/voix-talkie-abou-qassam.mp3",
-              "delaySec": 1.5
+              "delaySec": 1.5,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
         {
           "id": "cu-5-3",
           "note": "fin",
-          "trigger": "(idée) Ezzedine : « Je te le promets »",
+          "trigger": "Ezzedine : « Je te le promets »",
           "actions": [
             {
               "id": "ac-5-3a",
               "type": "stopKept",
               "target": "all",
-              "fadeSec": 3
+              "fadeSec": 3,
+              "delaySec": 0
             },
             {
               "id": "ac-5-3b",
               "type": "fadeToBlack",
-              "fadeSec": 3
+              "fadeSec": 3,
+              "delaySec": 0
             }
           ]
         }
@@ -335,33 +353,36 @@
         {
           "id": "cu-6-1",
           "note": "musique",
-          "trigger": "(idée) début de scène",
+          "trigger": "début de scène",
           "actions": [
             {
               "id": "ac-6-1a",
               "type": "sound",
-              "file": "media/sounds/musique-appartement.mp3",
+              "file": "media/sounds/s06-musique.wav",
               "loop": true,
               "keep": true,
-              "volume": 0.3
+              "volume": 0.2,
+              "fadeInSec": 3
             }
           ]
         },
         {
           "id": "cu-6-2",
           "note": "fin",
-          "trigger": "(idée) Zev lui prend doucement la main",
+          "trigger": "Zev lui prend doucement la main",
           "actions": [
             {
               "id": "ac-6-2a",
               "type": "stopKept",
               "target": "all",
-              "fadeSec": 3
+              "fadeSec": 3,
+              "delaySec": 0
             },
             {
               "id": "ac-6-2b",
               "type": "fadeToBlack",
-              "fadeSec": 3
+              "fadeSec": 3,
+              "delaySec": 0
             }
           ]
         }
@@ -377,16 +398,17 @@
       "cues": [
         {
           "id": "cu-7-1",
-          "note": "ambiance",
-          "trigger": "(idée) début de scène",
+          "note": "musique dîner",
+          "trigger": "début de scène",
           "actions": [
             {
               "id": "ac-7-1a",
               "type": "sound",
-              "file": "media/sounds/musique-diner.mp3",
+              "file": "media/sounds/s07-musique-diner.wav",
               "loop": true,
               "keep": true,
-              "volume": 0.25
+              "volume": 0.2,
+              "fadeInSec": 3
             }
           ]
         },
@@ -398,25 +420,32 @@
             {
               "id": "ac-7-2a",
               "type": "sound",
-              "file": "media/sounds/toc-toc.wav"
+              "file": "media/sounds/toc-toc.wav",
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
         {
           "id": "cu-7-3",
           "note": "fin",
-          "trigger": "(idée) Bibi lève son verre, tout le monde boit, Leila reste silencieuse",
+          "trigger": "Bibi lève son verre, tout le monde boit, Leila reste silencieuse",
           "actions": [
             {
               "id": "ac-7-3a",
               "type": "stopKept",
               "target": "all",
-              "fadeSec": 3
+              "fadeSec": 3,
+              "delaySec": 0
             },
             {
               "id": "ac-7-3b",
               "type": "fadeToBlack",
-              "fadeSec": 3
+              "fadeSec": 3,
+              "delaySec": 0
             }
           ]
         }
@@ -438,7 +467,12 @@
             {
               "id": "ac-8-1a",
               "type": "sound",
-              "file": "media/sounds/pas-course.mp3"
+              "file": "media/sounds/pas-course.mp3",
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
@@ -451,7 +485,9 @@
               "id": "ac-8-2a",
               "type": "image",
               "file": "media/images/s08-message-leila.jpg",
-              "fadeInSec": 1.5
+              "fadeInSec": 1.5,
+              "delaySec": 0,
+              "keep": false
             }
           ]
         },
@@ -464,7 +500,9 @@
               "id": "ac-8-3a",
               "type": "image",
               "file": "media/images/s08-carte-trois-routes.jpg",
-              "fadeInSec": 1
+              "fadeInSec": 1,
+              "delaySec": 0,
+              "keep": false
             }
           ]
         },
@@ -476,7 +514,8 @@
             {
               "id": "ac-8-4a",
               "type": "fadeToBlack",
-              "fadeSec": 1
+              "fadeSec": 1,
+              "delaySec": 0
             }
           ]
         }
@@ -498,12 +537,18 @@
             {
               "id": "ac-9-1a",
               "type": "sound",
-              "file": "media/sounds/coup-sec.wav"
+              "file": "media/sounds/coup-sec.wav",
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             },
             {
               "id": "ac-9-1b",
               "type": "fadeToBlack",
-              "fadeSec": 0
+              "fadeSec": 0,
+              "delaySec": 0
             }
           ]
         }
@@ -527,7 +572,10 @@
               "type": "sound",
               "file": "media/sounds/ala-3ahdi-ala-dini.mp3",
               "keep": true,
-              "volume": 1
+              "volume": 1,
+              "delaySec": 0,
+              "fadeInSec": 0,
+              "loop": false
             }
           ]
         },
@@ -540,12 +588,14 @@
               "id": "ac-10-2a",
               "type": "stopKept",
               "target": "all",
-              "fadeSec": 4
+              "fadeSec": 4,
+              "delaySec": 0
             },
             {
               "id": "ac-10-2b",
               "type": "fadeToBlack",
-              "fadeSec": 4
+              "fadeSec": 4,
+              "delaySec": 0
             }
           ]
         }
@@ -568,7 +618,9 @@
               "id": "ac-10-5-1a",
               "type": "image",
               "file": "media/images/s10-5-un-jour-plus-tot.jpg",
-              "fadeInSec": 0.5
+              "fadeInSec": 0.5,
+              "delaySec": 0,
+              "keep": false
             }
           ]
         },
@@ -581,7 +633,11 @@
               "id": "ac-10-5-2a",
               "type": "sound",
               "file": "media/sounds/telephone.mp3",
-              "loop": true
+              "loop": true,
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "keep": false
             }
           ]
         },
@@ -599,13 +655,18 @@
             {
               "id": "ac-10-5-4a",
               "type": "fadeToBlack",
-              "fadeSec": 1
+              "fadeSec": 1,
+              "delaySec": 0
             },
             {
               "id": "ac-10-5-4b",
               "type": "sound",
               "file": "media/sounds/bip-faible.wav",
-              "delaySec": 1.5
+              "delaySec": 1.5,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         }
@@ -630,7 +691,9 @@
               "file": "media/sounds/combat.mp3",
               "loop": true,
               "keep": true,
-              "volume": 0.8
+              "volume": 0.8,
+              "delaySec": 0,
+              "fadeInSec": 0
             }
           ]
         },
@@ -642,13 +705,22 @@
             {
               "id": "ac-11-2a",
               "type": "sound",
-              "file": "media/sounds/radio-gresillement.wav"
+              "file": "media/sounds/radio-gresillement.wav",
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             },
             {
               "id": "ac-11-2b",
               "type": "sound",
               "file": "media/sounds/voix-radio-bibi.mp3",
-              "delaySec": 0.5
+              "delaySec": 0.5,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
@@ -661,14 +733,16 @@
               "id": "ac-11-3a",
               "type": "stopKept",
               "target": "all",
-              "fadeSec": 2
+              "fadeSec": 2,
+              "delaySec": 0
             },
             {
               "id": "ac-11-3b",
               "type": "image",
               "file": "media/images/s08-cave.jpg",
               "fadeInSec": 2,
-              "keep": true
+              "keep": true,
+              "delaySec": 0
             }
           ]
         },
@@ -681,7 +755,11 @@
               "id": "ac-11-4a",
               "type": "sound",
               "file": "media/sounds/electricite.mp3",
-              "volume": 1
+              "volume": 1,
+              "delaySec": 0,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
@@ -694,7 +772,11 @@
               "id": "ac-11-5a",
               "type": "sound",
               "file": "media/sounds/electricite.mp3",
-              "volume": 1
+              "volume": 1,
+              "delaySec": 0,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
@@ -706,7 +788,12 @@
             {
               "id": "ac-11-6a",
               "type": "sound",
-              "file": "media/sounds/bip-faible.wav"
+              "file": "media/sounds/bip-faible.wav",
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
@@ -718,7 +805,12 @@
             {
               "id": "ac-11-7a",
               "type": "sound",
-              "file": "media/sounds/voix-leila-1.mp3"
+              "file": "media/sounds/voix-leila-1.mp3",
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
@@ -730,13 +822,22 @@
             {
               "id": "ac-11-8a",
               "type": "sound",
-              "file": "media/sounds/talkie-gresillement.wav"
+              "file": "media/sounds/talkie-gresillement.wav",
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             },
             {
               "id": "ac-11-8b",
               "type": "sound",
               "file": "media/sounds/voix-leila-2.mp3",
-              "delaySec": 1.5
+              "delaySec": 1.5,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             }
           ]
         },
@@ -748,20 +849,30 @@
             {
               "id": "ac-11-9a",
               "type": "sound",
-              "file": "media/sounds/bips-acceleres.wav"
+              "file": "media/sounds/bips-acceleres.wav",
+              "delaySec": 0,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             },
             {
               "id": "ac-11-9b",
               "type": "image",
               "file": "media/images/blanc.png",
               "delaySec": 2.5,
-              "fadeInSec": 0
+              "fadeInSec": 0,
+              "keep": false
             },
             {
               "id": "ac-11-9c",
               "type": "sound",
               "file": "media/sounds/explosion.mp3",
-              "delaySec": 2.5
+              "delaySec": 2.5,
+              "volume": 1,
+              "fadeInSec": 0,
+              "loop": false,
+              "keep": false
             },
             {
               "id": "ac-11-9d",
@@ -791,7 +902,8 @@
               "type": "image",
               "file": "media/images/s12-lumiere-froide.jpg",
               "fadeInSec": 8,
-              "keep": true
+              "keep": true,
+              "delaySec": 0
             }
           ]
         },
@@ -806,7 +918,9 @@
               "file": "media/sounds/musique-finale.mp3",
               "fadeInSec": 4,
               "keep": true,
-              "volume": 0.7
+              "volume": 0.7,
+              "delaySec": 0,
+              "loop": false
             }
           ]
         },
@@ -818,7 +932,8 @@
             {
               "id": "ac-12-3a",
               "type": "fadeToBlack",
-              "fadeSec": 2
+              "fadeSec": 2,
+              "delaySec": 0
             }
           ]
         },
@@ -831,7 +946,9 @@
               "id": "ac-12-4a",
               "type": "image",
               "file": "media/images/s00-titre.jpg",
-              "fadeInSec": 2
+              "fadeInSec": 2,
+              "delaySec": 0,
+              "keep": false
             }
           ]
         }

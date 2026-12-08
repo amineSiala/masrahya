@@ -6,7 +6,7 @@
 ## Comment lire ce fichier
 
 - **Top** : le moment exact où la régie clique (une réplique, ou une action sur scène).
-- **Src** : `script` = c'est écrit dans le texte · `idée` = une proposition, à garder ou à supprimer.
+- **Src** : `script` = c'est écrit dans le texte · `idée` = une proposition, à garder ou à supprimer · `choisi` = retenu par Amine (les sons et les images viennent du dossier `files/`).
 - **Règle de base** : chaque clic arrête en fondu (~1 s) tout ce qui joue, **sauf ce qui est gardé**.
 - **Notation des actions** :
   - `Son helicoptere.mp3 · +10 s · boucle · garder · 80 %` → le son démarre 10 s après le clic, tourne en boucle, survit aux cues suivants, volume 80 %.
@@ -29,7 +29,7 @@
 | Fatma | Leila | enregistre la voix de Leila au talkie (sc. 11, ×2) |
 | Emna | Om-Qassam, la mère | — |
 | Amine | Ezzedine, le père | **sur scène** → quelqu'un d'autre tient la régie pendant le spectacle |
-| (enfant) | Qassam | sa photo (sc. 1) |
+| (enfant) | Qassam | — |
 | Aymen | Colonel Zev | — |
 | Mahdi | Bibi | enregistre la voix radio de Bibi (sc. 11) |
 | Figurants | policiers, colonels, officier | annonce radio (sc. 1), voix au talkie (sc. 5) |
@@ -46,48 +46,61 @@ Image de scène : `s00-titre.jpg` — l'affiche « La Paix de Bibi ».
 
 ## 1 · La maison
 
-Image de scène : `s01-maison.jpg` — intérieur d'une petite maison pauvre à Gaza.
+Image de scène : `s01-maison.jpg` — intérieur d'une petite maison pauvre à Gaza. Elle reste la même pendant toute la scène.
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | drone | la lumière monte (début de scène) | Son `drone-lointain.mp3` · boucle · garder · 40 % · fondu 3 s | script |
-| 2 | Qassam | Om-Qassam prend la photo de Qassam | Image `s01-qassam.jpg` · fondu 2 s | idée |
-| 3 | toc toc | après « …je n'ai rien à lui donner. Rien. » (larmes) | Son `toc-toc.wav` (ou frappé en vrai) | script |
-| 4 | radio | Leila allume la radio | Son `radio-gresillement.wav` · Son `bip-long.wav` · +2 s · Son `annonce-speciale.mp3` · +4 s | script |
-| 5 | noir | après « Restez à l'écoute. » (personne ne bouge) | Arrêter gardés · 2 s · Noir · 2 s | script |
+| 1 | hélico | la lumière monte (début de scène) | Son `s01-helicoptere.wav` · boucle · garder · 25 % · fondu 3 s | script |
+| 2 | radio → noir | Leila allume la radio | Son `s01-radio-fm.wav` · Son `s01-alerte.mp3` · +7 s · Son `annonce-speciale.wav` · +13,9 s · Arrêter gardés · +24,1 s · 2 s · Noir · +24,1 s · 2 s | script |
 
-Le cue 3 efface la photo de Qassam : elle disparaît quand Om-Qassam remet la photo au mur.
+- On frappe à la porte **en vrai**, sur scène (après « …je n'ai rien à lui donner. Rien. »). Pas de bouton.
+- Le cue 2 enchaîne tout seul : la radio (elle s'efface de 7 à 9 s, sous l'alerte) → l'alerte → l'annonce → 5 s de silence → noir. L'hélicoptère s'arrête avec le noir. **Ne rien cliquer pendant ces 24 s** : un clic sur le cue 1 annulerait le noir.
+- Après le noir, PROCHAIN propose la scène 2 : cliquer LANCER quand Bibi est en place.
+- Les sons viennent de `files/secne 1/` : `s01-helicoptere.wav` = `Helicopters.mp3` répété 6 fois en fondu enchaîné (≈ 50 s, sans coupure à la boucle) ; `s01-radio-fm.wav` = les 9 premières secondes de `Radio FM.mp3`, avec un fondu de sortie de 7 à 9 s ; `s01-alerte.mp3` = `warning.mp3` ; `annonce-speciale.wav` = `Recording - radio.m4a` passé au filtre « radio » (graves coupés sous 300 Hz, aigus au-dessus de 3 400 Hz, médiums renforcés, compression ; même volume perçu que l'original).
 
-## 2 · Le discours
+## 2 · Le discours — option Auto
 
 Image de scène : `s02-salle-de-presse.jpg` — salle de presse vide, pupitre, drapeau.
 
-Bibi (Mahdi) dit tout son discours **en direct, face au public**. Rien n'est enregistré, et il n'y a pas d'effet sonore.
+Bibi (Mahdi) dit tout son discours **en direct, face au public**. Le discours n'est pas enregistré : le seul son de la scène joue juste avant qu'il parle.
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | noir | il ajuste sa cravate face à la caméra éteinte | Noir · 1 s | script |
+| 1 | avant discours | ouverture de la scène (Auto), avant que Bibi parle | Son `s02-avant-discours.wav` · 100 % | choisi |
+| 2 | noir | il ajuste sa cravate face à la caméra éteinte | Noir · 1 s | script |
+
+- Le cue 1 part tout seul à l'ouverture de la scène : le son monte pendant 22 s, puis s'éteint en fondu (2 s). Rien à cliquer avant le noir.
+- Pour couper le son plus tôt (si Bibi parle avant la fin) : le ✕ du son dans « En cours ».
+- Les fichiers viennent de `files/scene 2/` : `s02-salle-de-presse.jpg` = `Gemini_Generated_Image_40ky0q40ky0q40ky.jpg` ; `s02-avant-discours.wav` = `bibi_before_speach.mp3`, avec un fondu de sortie ajouté de 22 à 24 s (l'original s'arrête net, à plein volume).
 
 ## 3 · La descente — option Auto
 
-Image de scène : `s03-maison-palestinienne.jpg` — photo d'une maison palestinienne.
+Image de scène : `s03-maison-palestinienne.jpg` — photo d'une maison palestinienne (la même image que la scène 1).
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | hélico + drones | ouverture de la scène (Auto) | Son `helicoptere.mp3` · +10 s · boucle · garder · 80 % · Son `drones.mp3` · +10 s · boucle · garder · 60 % · Son `humvee-soldats.mp3` · +25 s (à régler) | script |
-| 2 | porte | Le père : « Restez près de moi ! » | Son `porte-cassee.wav` · 100 % | script |
+| 1 | hélico + drones | ouverture de la scène (Auto) | Son `s03-montee.wav` · +10 s · garder · 80 % · Son `s03-boucle.wav` · +26,4 s · fondu 2 s · boucle · garder · 80 % | choisi |
+| 2 | explosion | Le père : « Restez près de moi ! » | Arrêter gardés · 0,5 s · Son `s03-explosion.wav` · 80 % | choisi |
 | 3 | fin | les soldats ont emmené Leila, la lumière baisse | Arrêter gardés · 6 s · Noir · 6 s | script |
 
-Le son du Humvee est le signal de la mère : « Qui est-ce ?! ».
+- Le cue 1 part tout seul à l'ouverture. 10 s plus tard, l'hélicoptère arrive (18 s de montée, avec un choc ≈ 24 s après l'ouverture), puis il tourne en boucle, sans coupure, jusqu'au cue 2.
+- Cue 2 : l'explosion remplace le bruit de porte. L'hélicoptère s'arrête net sous l'explosion, puis des battements de cœur et un sifflement accélèrent et s'éteignent (9 s), comme dans le fichier d'origine.
+- Il n'y a plus de son de Humvee : la réplique de la mère « Qui est-ce ?! » se cale en répétition.
+- Les sons viennent de `files/scene 3/s03.mp3` : `s03-montee.wav` = ses 18,4 premières secondes, avec un fondu de sortie de 16,4 à 18,4 s ; `s03-boucle.wav` = l'hélicoptère de 10 à 18,5 s (sans le choc de 14,2 s), raccordé sans coupure et répété 7 fois (≈ 53 s) ; `s03-explosion.wav` = la fin du fichier, de l'explosion (19 s) jusqu'au bout (28 s).
 
 ## 4 · La chaise
 
-Image de scène : `s04-cellule.jpg` — mur de béton nu, une lampe.
+Image de scène : `s04-cellule.jpg` — une cellule nue : murs écaillés, une ampoule nue au plafond, une lourde porte en métal avec un judas grillagé. Elle reste la même pendant toute la scène.
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | néon | début de scène | Son `neon.mp3` · boucle · garder · 25 % | idée |
-| 2 | fin | Leila : « Très bien… Zev. » | Arrêter gardés · 3 s · Noir · 3 s | idée |
+| 1 | ambiance | début de scène | Son `s04-ambiance.wav` · boucle · garder · 15 % · fondu 3 s | choisi |
+| 2 | fin | Leila : « Très bien… Zev. » | Arrêter gardés · 3 s · Noir · 3 s | choisi |
+
+- La musique d'ambiance monte en 3 s, puis tourne en boucle doucement sous tout le dialogue, sans coupure audible.
+- Le cue 2 l'arrête en fondu, en même temps que le noir (3 s).
+- Volume réglé pour rester sous les voix (15 %) : à ajuster pendant la répétition technique.
+- Fichiers tirés de `files/scene 4/` : `s04-cellule.jpg` = l'image du dossier ; `s04-ambiance.wav` = `s04.mp3` sans son fondu d'entrée ni sa fin, réduit à une phrase musicale de 12,3 s (de 3,5 s à 15,85 s) qui se répète 4 fois (≈ 49 s), avec un fondu enchaîné calé sur la musique, pour que la boucle ne s'entende pas.
 
 ## 5 · L'attente
 
@@ -95,9 +108,13 @@ Image de scène : `s05-maison-nuit.jpg` — la maison la nuit, une bougie.
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | nuit | début de scène | Son `nuit.mp3` · boucle · garder · 30 % | idée |
+| 1 | chanson | début de scène | Son `s05-chanson.wav` · boucle · garder · 20 % · fondu 3 s | choisi |
 | 2 | talkie | Ezzedine craque, elle le serre contre elle (après « Ne te cache pas. Pas devant moi. ») | Son `talkie-gresillement.wav` · Son `voix-talkie-abou-qassam.mp3` · +1,5 s | script |
-| 3 | fin | Ezzedine : « Je te le promets » | Arrêter gardés · 3 s · Noir · 3 s | idée |
+| 3 | fin | Ezzedine : « Je te le promets » | Arrêter gardés · 3 s · Noir · 3 s | choisi |
+
+- La chanson joue doucement sous le dialogue, en boucle sans coupure. Elle continue pendant le talkie et s'efface avec le noir au cue 3.
+- Les deux sons du talkie (cue 2) manquent encore : tant qu'ils ne sont pas là, le bouton 2 affiche ⚠ et ne joue rien (la chanson continue).
+- Les fichiers viennent de `files/scene 5/` : `s05-maison-nuit.jpg` = `image/Gemini_Generated_Image_map9pnmap9pnmap9.jpg` ; `s05-chanson.wav` = `sounds/s05_song.mp3` sans le silence du début (avant 1,75 s) ni la fin qui s'éteint (après 68,6 s), la fin enchaînée sur le début en fondu de 3 s (boucle de 63,9 s).
 
 ## 6 · Chez Zev
 
@@ -105,18 +122,25 @@ Image de scène : `s06-appartement.jpg` — appartement moderne.
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | musique | début de scène | Son `musique-appartement.mp3` · boucle · garder · 30 % | idée |
-| 2 | fin | Zev lui prend doucement la main | Arrêter gardés · 3 s · Noir · 3 s | idée |
+| 1 | musique | début de scène | Son `s06-musique.wav` · boucle · garder · 20 % · fondu 3 s | choisi |
+| 2 | fin | Zev lui prend doucement la main | Arrêter gardés · 3 s · Noir · 3 s | choisi |
+
+- La musique tourne en boucle, doucement, sous les dialogues. Le cue 2 l'arrête en fondu (3 s) en même temps que le noir.
+- Fichiers tirés de `files/scene 6/` : `s06-appartement.jpg` = l'image du dossier `image/` ; `s06-musique.wav` = `s06.mp3` (8 mesures puis un accord final) mis en boucle sans coupure : l'accord final se fond en 2,7 s dans le début du morceau, qui commence sur le même accord (boucle de 21,8 s).
 
 ## 7 · Le dîner
 
-Image de scène : `s07-salle-a-manger.jpg` — grande salle à manger luxueuse.
+Image de scène : `s07-salle-a-manger.jpg` — grande salle à manger luxueuse. **Pas encore fournie** (rien dans `files/scene 7/`) : le projecteur reste noir pendant toute la scène tant qu'elle manque.
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | ambiance | début de scène | Son `musique-diner.mp3` · boucle · garder · 25 % | idée |
+| 1 | musique dîner | début de scène | Son `s07-musique-diner.wav` · boucle · garder · 20 % · fondu 3 s | choisi |
 | 2 | toc toc | « On frappe à la porte » (le serveur prépare les boissons) | Son `toc-toc.wav` (ou frappé en vrai) | script |
-| 3 | fin | Bibi lève son verre, tout le monde boit, Leila reste silencieuse | Arrêter gardés · 3 s · Noir · 3 s | idée |
+| 3 | fin | Bibi lève son verre, tout le monde boit, Leila reste silencieuse | Arrêter gardés · 3 s · Noir · 3 s | choisi |
+
+- La musique du dîner tourne en boucle, doucement, sous les dialogues. Elle est gardée : elle continue pendant le cue 2 et s'arrête en fondu avec le noir du cue 3.
+- `toc-toc.wav` manque encore : le cue 2 affiche ⚠ tant qu'il n'est pas ajouté (sinon, on frappe en vrai).
+- Le son vient de `files/scene 7/` : `s07-musique-diner.wav` = `dine_bibi.mp3` mis en boucle sans coupure (la fin s'enchaîne sur le début en fondu de 3 s, ≈ 30 s ; 1 dB plus bas que l'original pour ne pas saturer).
 
 ## 8 · Le message
 
@@ -202,10 +226,9 @@ Avec l'option Continuer, l'acouphène du cue 9 de la scène 11 (s'il est utilis�
 |---|---|---|
 | s00-titre.jpg | l'affiche « La Paix de Bibi » | idée |
 | s01-maison.jpg | intérieur d'une petite maison à Gaza | script |
-| s01-qassam.jpg | photo de Qassam (l'enfant) | idée |
 | s02-salle-de-presse.jpg | salle de presse, pupitre, drapeau | script |
 | s03-maison-palestinienne.jpg | photo d'une maison palestinienne | script |
-| s04-cellule.jpg | mur de béton nu, une lampe | idée |
+| s04-cellule.jpg | mur de béton nu, une lampe | choisi |
 | s05-maison-nuit.jpg | la maison la nuit, une bougie | script |
 | s06-appartement.jpg | appartement moderne | script |
 | s07-salle-a-manger.jpg | grande salle à manger | script |
@@ -225,14 +248,17 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 
 | Fichier | Scène | Src |
 |---|---|---|
-| drone-lointain.mp3 | 1 | script |
-| toc-toc.wav | 1, 7 | script |
-| radio-gresillement.wav | 1, 11 | script |
-| bip-long.wav | 1 | script |
-| porte-cassee.wav | 3 | script |
-| helicoptere.mp3 | 3 | script |
-| drones.mp3 | 3 | script |
-| humvee-soldats.mp3 | 3 | script |
+| s01-helicoptere.wav | 1 | script |
+| s01-radio-fm.wav | 1 | script |
+| s01-alerte.mp3 | 1 | script |
+| s02-avant-discours.wav | 2 | choisi |
+| s03-montee.wav, s03-boucle.wav, s03-explosion.wav | 3 | choisi |
+| s04-ambiance.wav | 4 | choisi |
+| s05-chanson.wav | 5 | choisi |
+| s06-musique.wav | 6 | choisi |
+| s07-musique-diner.wav | 7 | choisi |
+| toc-toc.wav | 7 | script |
+| radio-gresillement.wav | 11 | script |
 | talkie-gresillement.wav | 5, 11 | script |
 | pas-course.mp3 | 8 | script |
 | ala-3ahdi-ala-dini.mp3 | 10 | script |
@@ -242,7 +268,7 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 | electricite.mp3 | 11 | script |
 | bips-acceleres.wav | 11 | script |
 | explosion.mp3 | 11 | script |
-| musique-accueil.mp3, neon.mp3, nuit.mp3, musique-appartement.mp3, musique-diner.mp3, coup-sec.wav, acouphene.mp3, musique-finale.mp3 | 0, 4, 5, 6, 7, 9, 11, 13 | idée |
+| musique-accueil.mp3, coup-sec.wav, acouphene.mp3, musique-finale.mp3 | 0, 9, 11, 13 | idée |
 
 ### Voix à enregistrer — dans `show/media/sounds/`
 
@@ -253,7 +279,7 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 
 | Fichier | Texte | Qui | Scène |
 |---|---|---|---|
-| annonce-speciale.mp3 | « ANNONCE SPÉCIALE. Dans quelques minutes, le Premier ministre israélien va parler au monde. Un grand discours… pour la paix. Restez à l'écoute. » | un figurant (voix de radio) | 1 |
+| annonce-speciale.wav (✓ enregistrée, filtre radio fait) | « ANNONCE SPÉCIALE. Dans quelques minutes, le Premier ministre israélien va parler au monde. Un grand discours… pour la paix. Restez à l'écoute. » | un figurant (voix de radio) | 1 |
 | voix-talkie-abou-qassam.mp3 | « Abou-Qassam… On a besoin de toi. Tout de suite. » | l'officier (figurant) | 5 |
 | voix-radio-bibi.mp3 | « Ne t'inquiète pas, Zev. Ils arrivent. Ils arrivent. » (très calme) | Mahdi | 11 |
 | voix-leila-1.mp3 | « Maman ? Papa ? C'est moi ! Ils m'ont sortie ! J'arrive ! » | Fatma | 11 |
