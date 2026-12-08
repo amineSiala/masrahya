@@ -45,23 +45,6 @@
       "letKeptContinue": false,
       "cues": [
         {
-          "id": "cu-1-1",
-          "note": "hélico",
-          "trigger": "la lumière monte (début de scène)",
-          "actions": [
-            {
-              "id": "ac-1-1a",
-              "type": "sound",
-              "file": "media/sounds/s01-helicoptere.wav",
-              "loop": true,
-              "keep": true,
-              "volume": 0.25,
-              "fadeInSec": 3,
-              "delaySec": 0
-            }
-          ]
-        },
-        {
           "id": "cu-1-2",
           "note": "radio → noir",
           "trigger": "Leila allume la radio (ensuite tout s’enchaîne seul, jusqu’au noir)",
@@ -95,13 +78,6 @@
               "fadeInSec": 0,
               "loop": false,
               "keep": false
-            },
-            {
-              "id": "ac-1-2d",
-              "type": "stopKept",
-              "target": "all",
-              "delaySec": 24.1,
-              "fadeSec": 2
             },
             {
               "id": "ac-1-2e",
@@ -171,7 +147,7 @@
               "type": "sound",
               "file": "media/sounds/s03-montee.wav",
               "delaySec": 10,
-              "volume": 0.8,
+              "volume": 0.35,
               "keep": true,
               "fadeInSec": 0,
               "loop": false
@@ -182,7 +158,7 @@
               "file": "media/sounds/s03-boucle.wav",
               "delaySec": 26.4,
               "fadeInSec": 2,
-              "volume": 0.8,
+              "volume": 0.35,
               "loop": true,
               "keep": true
             }
@@ -190,25 +166,15 @@
         },
         {
           "id": "cu-3-2",
-          "note": "explosion",
+          "note": "stop hélico",
           "trigger": "Le père : « Restez près de moi ! »",
           "actions": [
             {
               "id": "ac-3-2b",
               "type": "stopKept",
               "target": "all",
-              "fadeSec": 0.5,
+              "fadeSec": 2,
               "delaySec": 0
-            },
-            {
-              "id": "ac-3-2c",
-              "type": "sound",
-              "file": "media/sounds/s03-explosion.wav",
-              "volume": 0.8,
-              "delaySec": 0,
-              "fadeInSec": 0,
-              "loop": false,
-              "keep": false
             }
           ]
         },
@@ -474,23 +440,6 @@
       "autoStartFirstCue": false,
       "letKeptContinue": false,
       "cues": [
-        {
-          "id": "cu-8-1",
-          "note": "course",
-          "trigger": "après « …on perd des hommes pour rien. » (silence, quelqu'un court)",
-          "actions": [
-            {
-              "id": "ac-8-1a",
-              "type": "sound",
-              "file": "media/sounds/pas-course.mp3",
-              "delaySec": 0,
-              "volume": 1,
-              "fadeInSec": 0,
-              "loop": false,
-              "keep": false
-            }
-          ]
-        },
         {
           "id": "cu-8-2",
           "note": "message",

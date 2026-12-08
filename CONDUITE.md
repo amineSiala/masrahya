@@ -50,13 +50,13 @@ Image de scène : `s01-maison.jpg` — intérieur d'une petite maison pauvre à 
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | hélico | la lumière monte (début de scène) | Son `s01-helicoptere.wav` · boucle · garder · 25 % · fondu 3 s | script |
-| 2 | radio → noir | Leila allume la radio | Son `s01-radio-fm.wav` · Son `s01-alerte.mp3` · +7 s · Son `annonce-speciale.wav` · +13,9 s · Arrêter gardés · +24,1 s · 2 s · Noir · +24,1 s · 2 s | script |
+| 1 | radio → noir | Leila allume la radio | Son `s01-radio-fm.wav` · Son `s01-alerte.mp3` · +7 s · Son `annonce-speciale.wav` · +13,9 s · Noir · +24,1 s · 2 s | script |
 
+- Pas d'hélicoptère dans cette scène : elle commence en silence.
 - On frappe à la porte **en vrai**, sur scène (après « …je n'ai rien à lui donner. Rien. »). Pas de bouton.
-- Le cue 2 enchaîne tout seul : la radio (elle s'efface de 7 à 9 s, sous l'alerte) → l'alerte → l'annonce → 5 s de silence → noir. L'hélicoptère s'arrête avec le noir. **Ne rien cliquer pendant ces 24 s** : un clic sur le cue 1 annulerait le noir.
+- Le cue 1 enchaîne tout seul : la radio (elle s'efface de 7 à 9 s, sous l'alerte) → l'alerte → l'annonce → 5 s de silence → noir. **Ne rien cliquer pendant ces 24 s** : un nouveau clic relancerait tout depuis le début.
 - Après le noir, PROCHAIN propose la scène 2 : cliquer LANCER quand Bibi est en place.
-- Les sons viennent de `files/secne 1/` : `s01-helicoptere.wav` = `Helicopters.mp3` répété 6 fois en fondu enchaîné (≈ 50 s, sans coupure à la boucle) ; `s01-radio-fm.wav` = les 9 premières secondes de `Radio FM.mp3`, avec un fondu de sortie de 7 à 9 s ; `s01-alerte.mp3` = `warning.mp3` ; `annonce-speciale.wav` = `Recording - radio.m4a` passé au filtre « radio » (graves coupés sous 300 Hz, aigus au-dessus de 3 400 Hz, médiums renforcés, compression ; même volume perçu que l'original).
+- Les sons viennent de `files/secne 1/` : `s01-radio-fm.wav` = les 9 premières secondes de `Radio FM.mp3`, avec un fondu de sortie de 7 à 9 s ; `s01-alerte.mp3` = `warning.mp3` ; `annonce-speciale.wav` = `Recording - radio.m4a` passé au filtre « radio » (graves coupés sous 300 Hz, aigus au-dessus de 3 400 Hz, médiums renforcés, compression ; même volume perçu que l'original).
 
 ## 2 · Le discours — option Auto
 
@@ -79,14 +79,14 @@ Image de scène : `s03-maison-palestinienne.jpg` — photo d'une maison palestin
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | hélico + drones | ouverture de la scène (Auto) | Son `s03-montee.wav` · +10 s · garder · 80 % · Son `s03-boucle.wav` · +26,4 s · fondu 2 s · boucle · garder · 80 % | choisi |
-| 2 | explosion | Le père : « Restez près de moi ! » | Arrêter gardés · 0,5 s · Son `s03-explosion.wav` · 80 % | choisi |
+| 1 | hélico + drones | ouverture de la scène (Auto) | Son `s03-montee.wav` · +10 s · garder · 35 % · Son `s03-boucle.wav` · +26,4 s · fondu 2 s · boucle · garder · 35 % | choisi |
+| 2 | stop hélico | Le père : « Restez près de moi ! » | Arrêter gardés · 2 s | choisi |
 | 3 | fin | les soldats ont emmené Leila, la lumière baisse | Arrêter gardés · 6 s · Noir · 6 s | script |
 
 - Le cue 1 part tout seul à l'ouverture. 10 s plus tard, l'hélicoptère arrive (18 s de montée, avec un choc ≈ 24 s après l'ouverture), puis il tourne en boucle, sans coupure, jusqu'au cue 2.
-- Cue 2 : l'explosion remplace le bruit de porte. L'hélicoptère s'arrête net sous l'explosion, puis des battements de cœur et un sifflement accélèrent et s'éteignent (9 s), comme dans le fichier d'origine.
+- Cue 2 : l'hélicoptère s'éteint en 2 s, puis silence. Pas d'explosion ni de battements de cœur.
 - Il n'y a plus de son de Humvee : la réplique de la mère « Qui est-ce ?! » se cale en répétition.
-- Les sons viennent de `files/scene 3/s03.mp3` : `s03-montee.wav` = ses 18,4 premières secondes, avec un fondu de sortie de 16,4 à 18,4 s ; `s03-boucle.wav` = l'hélicoptère de 10 à 18,5 s (sans le choc de 14,2 s), raccordé sans coupure et répété 7 fois (≈ 53 s) ; `s03-explosion.wav` = la fin du fichier, de l'explosion (19 s) jusqu'au bout (28 s).
+- Les sons viennent de `files/scene 3/s03.mp3` : `s03-montee.wav` = ses 18,4 premières secondes, avec un fondu de sortie de 16,4 à 18,4 s ; `s03-boucle.wav` = l'hélicoptère de 10 à 18,5 s (sans le choc de 14,2 s), raccordé sans coupure et répété 7 fois (≈ 53 s). `s03-explosion.wav` (l'explosion et les battements de cœur, de 19 s à la fin) n'est plus utilisé.
 
 ## 4 · La chaise
 
@@ -146,11 +146,11 @@ Image de scène : `s08-cave.jpg` — la cave de la résistance (elle sert aussi 
 
 | N° | Bouton | Top | Actions | Src |
 |---|---|---|---|---|
-| 1 | course | après « …on perd des hommes pour rien. » (silence, quelqu'un court) | Son `pas-course.mp3` | script |
-| 2 | message | Ezzedine va vers le public et lit | Image `s08-message-leila.jpg` (le message écrit à la main) · fondu 1,5 s | choisi |
-| 3 | carte | « On attaque la livraison, sur les trois routes. » | Image `s08-carte-trois-routes.jpg` (mer, oliviers, nord, l'usine à l'est) · fondu 1 s | choisi |
-| 4 | noir | il sort en courant | Noir · 1 s | script |
+| 1 | message | Ezzedine va vers le public et lit | Image `s08-message-leila.jpg` (le message écrit à la main) · fondu 1,5 s | choisi |
+| 2 | carte | « On attaque la livraison, sur les trois routes. » | Image `s08-carte-trois-routes.jpg` (mer, oliviers, nord, l'usine à l'est) · fondu 1 s | choisi |
+| 3 | noir | il sort en courant | Noir · 1 s | script |
 
+- Pas de bruit de course : la scène commence en silence, et le premier cue est le message.
 - L'image vient de `files/scene 8/image/` (photo WhatsApp du 6 déc.) : la cave, avec le mur de photos et la carte aux fils rouges (« Zev », « Bibi »). Elle n'est pas en 16:9 (1010×687) : bandes noires à gauche et à droite.
 
 ## 9 · La salle des opérations
@@ -266,11 +266,10 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 
 | Fichier | Scène | Src |
 |---|---|---|
-| s01-helicoptere.wav | 1 | script |
 | s01-radio-fm.wav | 1 | script |
 | s01-alerte.mp3 | 1 | script |
 | s02-avant-discours.wav | 2 | choisi |
-| s03-montee.wav, s03-boucle.wav, s03-explosion.wav | 3 | choisi |
+| s03-montee.wav, s03-boucle.wav | 3 | choisi |
 | s04-ambiance.wav | 4 | choisi |
 | s05-chanson.wav | 5 | choisi |
 | s06-musique.wav | 6 | choisi |
@@ -278,7 +277,6 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 | toc-toc.wav | 7 | script |
 | radio-gresillement.wav | 11 | script |
 | talkie-gresillement.wav | 5, 11 | script |
-| pas-course.mp3 | 8 | script |
 | ala-3ahdi-ala-dini.mp3 | 10 | script |
 | telephone.mp3 | 10.5 | script |
 | bip-faible.wav | 10.5, 11 | script |

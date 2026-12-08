@@ -28,14 +28,14 @@ We are building a minimal desktop **cue player**. The operator opens a scene, an
 | App scene | Script | Projector (scene image) | Main sound / visual cues |
 |---|---|---|---|
 | 0 | Accueil (idea) | title poster | pre-show music |
-| 1 | La maison | small house in Gaza (one image for the whole scene) | very low helicopter loop; knock done live; one click: FM radio → warning → recorded "ANNONCE SPÉCIALE" → noir |
+| 1 | La maison | small house in Gaza (one image for the whole scene) | knock done live; one click: FM radio → warning → recorded "ANNONCE SPÉCIALE" → noir |
 | 2 | Le discours | press room | a sound before the speech (starts with the scene); the speech itself is said live; noir at the end |
-| 3 | La descente | Palestinian house (the scene 1 picture) | helicopter at +10 s (builds up, then loops, kept); explosion + heartbeat on « Restez près de moi ! »; slow fade |
+| 3 | La descente | Palestinian house (the scene 1 picture) | helicopter at +10 s (builds up, then loops, kept); it fades out on « Restez près de moi ! »; slow fade |
 | 4 | La chaise | concrete cell | quiet music loop |
 | 5 | L'attente | the house at night | a song, softly, looping; walkie-talkie crackle + recorded voice |
 | 6 | Chez Zev | modern apartment | soft music loop |
 | 7 | Le dîner | grand dining room | dinner music loop; knock at the door |
-| 8 | Le message | resistance cellar | running footsteps; Leila's handwritten message and a map of the 3 routes (ideas); noir |
+| 8 | Le message | resistance cellar | Leila's handwritten message and a map of the 3 routes (ideas); noir |
 | 9 | La salle des opérations | operations room (same picture as 10.5) | cliffhanger cut to black (idea) |
 | 10 | La victoire | the cellar | the song « Ala 3ahdi ala dini » |
 | 10.5 | Un jour plus tôt | Bibi's office | "UN JOUR PLUS TÔT" card (an image), phone ringing |
@@ -246,6 +246,7 @@ masrahiya/
 - After any click that changes the Régie screen, clicks are ignored for 0.5 s, so a double-click on a scene can't fire a cue.
 - No key fires anything except Esc (STOP) and Ctrl+E (edit mode); buttons never take keyboard focus. NOIR ignores a second click within 0.4 s.
 - Opening a scene: the old scene image fades to black, then the new one fades in (each over the stop fade, 1 s). NOIR fades in/out in 0.5 s.
+- If a cue picture covers the old scene image when a scene opens (usually the black of the scene's last cue), the old image is removed at once, under it. Before 8 Dec 2026 it faded out together with the black and showed through it for a moment.
 - A picture shown at 0 s by a cue crossfades directly over the previous picture (no dip to the scene image). The "same file stays untouched" rule applies to images and black; a video always restarts from the beginning.
 - A video that ends "to black" leaves a black picture, kept if the video was kept.
 - Files are found by name anywhere under `show/` (a sound dropped in `media/images/` still works), with any supported extension. New files are picked up while the app runs.
@@ -255,7 +256,8 @@ masrahiya/
 
 ### Scene 1, from `files/secne 1/` (8 Dec 2026)
 
-- Two buttons. **1 · hélico**: a very low helicopter loop (25 %, kept). **2 · radio → noir**: one click runs the FM radio (fading out from 7 to 9 s under the warning), the warning at +7 s, the recorded announcement at +13.9 s, then at +24.1 s (5 s after the announcement) the helicopter stops and the projector fades to black.
+- One button. **1 · radio → noir**: one click runs the FM radio (fading out from 7 to 9 s under the warning), the warning at +7 s, the recorded announcement at +13.9 s, then at +24.1 s (5 s after the announcement) the projector fades to black.
+- The low helicopter loop was dropped (8 Dec 2026): the scene starts in silence. `s01-helicoptere.wav` stays in `show/media/sounds/`, unused.
 - The knock at the door is done live. Qassam's photo is dropped: the scene image stays for the whole scene.
 - After the noir, the operator opens scene 2 with LANCER: a scene never opens by itself.
 
@@ -264,9 +266,15 @@ masrahiya/
 - Each scene gets the picture from its folder as its scene image (scene 7's picture arrived later the same day).
 - Scenes 8 and 10.5 got their pictures too: the resistance cellar becomes `s08-cave.jpg`, so it also shows in scene 10 and in scene 11's cellar cue; the war room in `files/scene 10.5` becomes Bibi's office, `s10-5-bureau-bibi.jpg`, and scene 9's operations room too (`s09-salle-operations.jpg` is a copy of it).
 - **Scene 2:** `bibi_before_speach.mp3` starts by itself when the scene opens and plays once (a 2 s fade was added at its end). Then the existing noir cue.
-- **Scene 3:** `s03.mp3` is a full sequence: helicopter approach, bang, hovering, explosion, heartbeat. It replaces the planned helicopter, drones and Humvee. Cue 1 (auto) plays the build-up at +10 s, then a seamless helicopter loop. Cue 2 (« Restez près de moi ! ») stops the helicopter and plays the explosion + heartbeat, instead of a door sound. There is no Humvee sound, so the mother's « Qui est-ce ?! » is set in rehearsal.
+- **Scene 3:** `s03.mp3` is a full sequence: helicopter approach, bang, hovering, explosion, heartbeat. It replaces the planned helicopter, drones and Humvee. Cue 1 (auto) plays the build-up at +10 s, then a seamless helicopter loop. Cue 2 (« Restez près de moi ! ») stops the helicopter. There is no Humvee sound, so the mother's « Qui est-ce ?! » is set in rehearsal.
+- Since 8 Dec 2026 (later), cue 2 has no sound: the explosion + heartbeat was removed, and the helicopter fades out over 2 s instead of 0.5 s, since no explosion covers it any more. `s03-explosion.wav` stays in `show/media/sounds/`, unused.
+- The helicopter build-up and loop play at 35 % (was 80 %), set by ear at rehearsal; the master volume is back at 100 %.
 - **Scenes 4, 5, 6, 7:** the folder's sound is cue 1, looping quietly under the dialogue (kept) until the scene's end cue fades it out with the noir. In scene 5 it is a song, and it replaces the planned night ambience.
 - The end cues of scenes 4–7 are now decided, not ideas.
+
+### Scene 8 (8 Dec 2026)
+
+- The running footsteps cue is removed: the scene starts in silence, and cue 1 is Leila's message. `pas-course.mp3` stays in `show/media/sounds/`, unused.
 
 ### Scene 11, from the updated script (8 Dec 2026)
 
