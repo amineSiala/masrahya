@@ -262,11 +262,13 @@
   }
 
   // Scene image: the old one fades to black, then the new one fades in.
-  async function showScene({ url, fadeOutSec, fadeInSec }) {
+  // oldCovered: a cue picture hides the old image; it goes at once, so it never shows
+  // through that picture as it fades out. The new image still waits fadeOutSec.
+  async function showScene({ url, fadeOutSec, fadeInSec, oldCovered }) {
     const token = ++sceneToken;
     const olds = Array.from(sceneLayer.children);
     for (const o of olds) {
-      fade(o, 0, fadeOutSec);
+      fade(o, 0, oldCovered ? 0 : fadeOutSec);
       setTimeout(() => o.remove(), Math.max(0, fadeOutSec) * 1000 + 60);
     }
     if (!url) return;

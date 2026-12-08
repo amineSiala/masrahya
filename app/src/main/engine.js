@@ -312,6 +312,9 @@ function createEngine({ clock, out, resolve, emit = () => {} }) {
     const carry = !!scene.letKeptContinue;
 
     cancelAllPending();
+    // A cue picture (often the end-of-scene black) hides the old scene image. If both
+    // faded out together, the old image would show through the fading picture for a moment.
+    const oldCovered = !!st.picture;
     for (const s of [...st.sounds.values()]) if (!(carry && s.keep)) stopSound(s, fade);
     if (st.picture && !(carry && st.picture.keep)) clearPicture(fade);
 
@@ -323,8 +326,8 @@ function createEngine({ clock, out, resolve, emit = () => {} }) {
       }
     }
     if (url !== st.sceneImageUrl) {
-      // old scene image fades to black, then the new one fades in
-      send('scene:show', { url, fadeOutSec: fade, fadeInSec: fade });
+      // old scene image fades to black (or goes at once if a picture covers it), then the new one fades in
+      send('scene:show', { url, fadeOutSec: fade, fadeInSec: fade, oldCovered });
       st.sceneImageUrl = url;
     }
 

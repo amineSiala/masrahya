@@ -226,6 +226,32 @@ test('5 openScene cancels pending actions, shows its image (black if none, untou
   assert.equal(of('scene:show').length, 0, 'same image stays untouched');
 });
 
+test('5b after a noir cue, the next scene hides the old scene image at once (no ghost through the fading black)', () => {
+  const { engine, clock, of, reset } = setup([
+    scene('s1', [cue('c1', [black('b', { fadeSec: 1 })])], { image: 'media/images/a.jpg' }),
+    scene('s2', [cue('c2', [])], { image: 'media/images/b.jpg' }),
+    scene('s3', [cue('c3', [])], { image: null }),
+  ]);
+  engine.openScene('s1');
+  assert.equal(of('scene:show')[0].oldCovered, false, 'nothing covers the first scene image');
+  engine.fireCue('s1', 'c1');
+  clock.advance(3 * SEC);
+  reset();
+  engine.lancer();
+  assert.equal(of('visual:clear').length, 1, 'the black still fades out');
+  assert.deepEqual(of('scene:show')[0], {
+    cmd: 'scene:show',
+    url: 'file:///show/media/images/b.jpg',
+    fadeOutSec: 1,
+    fadeInSec: 1,
+    oldCovered: true,
+  });
+  clock.advance(2 * SEC);
+  reset();
+  engine.openScene('s3');
+  assert.equal(of('scene:show')[0].oldCovered, false, 'no picture: the old image fades out as before');
+});
+
 test('6 STOP fades everything out, kept items included; the scene image and NOIR stay', () => {
   const { engine, clock, of, reset } = setup([
     scene('s1', [cue('c1', [snd('k', 'k.mp3', { keep: true, loop: true }), img('p', 'p.jpg', { keep: true }), snd('d', 'd.wav', { delaySec: 3 })])], {
