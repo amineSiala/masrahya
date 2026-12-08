@@ -986,7 +986,7 @@
               "file": "media/sounds/leve-palestina.mp3",
               "fadeInSec": 0,
               "keep": true,
-              "volume": 0.7,
+              "volume": 0.5,
               "delaySec": 0,
               "loop": false
             },

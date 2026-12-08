@@ -294,7 +294,7 @@ masrahiya/
 
 - Sad music (`musique-finale.mp3`) starts on « Maman ! Papa ! » while Leila cries over her parents.
 - When she stands for the slogan (« Ils peuvent prendre nos maisons… »), cue 3 fades out **only that music** (a stop-kept action targeted at it), so the kept cold light stays and the slogan is said in silence.
-- On « Vive la Palestine », cue 4 starts `leve-palestina.mp3` (kept; « Leve Palestina » by Kofia, Mincer's War Remix, supplied by the team, at 70 % because it is mastered loud) and fades the projector to black; the song carries the bows (cue 5).
+- On « Vive la Palestine », cue 4 starts `leve-palestina.mp3` (kept; « Leve Palestina » by Kofia, Mincer's War Remix, supplied by the team, at 50 % because it is mastered loud) and fades the projector to black; the song carries the bows (cue 5).
 
 ## 14. Open points
 

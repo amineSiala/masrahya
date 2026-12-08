@@ -219,7 +219,7 @@ Image de scène : **aucune** (noir), pour « Un long silence dans le noir. »
 | 1 | lumière froide | après le long silence (≈ 5–8 s) | Image `s12-lumiere-froide.jpg` (bleu-gris, sombre) · fondu 8 s · garder | script |
 | 2 | musique triste | Leila : « Maman ! Papa ! » (elle voit ses parents par terre, elle va pleurer) | Son `musique-finale.mp3` · fondu 4 s · garder · 70 % | choisi |
 | 3 | slogan | Leila se relève, au centre : « Ils peuvent prendre nos maisons… » | Arrêter gardés : seulement la musique triste · 5 s | choisi |
-| 4 | chanson + noir | Leila, face au public : « Vive la Palestine » | Son `leve-palestina.mp3` (« Leve Palestina ») · garder · 70 % · Noir · 2 s | choisi |
+| 4 | chanson + noir | Leila, face au public : « Vive la Palestine » | Son `leve-palestina.mp3` (« Leve Palestina ») · garder · 50 % · Noir · 2 s | choisi |
 | 5 | saluts | les comédiens reviennent saluer (la chanson continue) | Image `s00-titre.jpg` · fondu 2 s | choisi |
 
 - Scène 13, voulu par l'équipe (8 déc.) : la musique triste accompagne Leila qui pleure sur ses parents. Elle s'efface en 5 s quand Leila se relève pour le slogan, qui est dit dans le silence. La lumière froide reste. Sur « Vive la Palestine », la chanson part et le projecteur passe au noir ; la chanson continue pendant les saluts, jusqu'à STOP.
@@ -234,7 +234,7 @@ Avec l'option Continuer, la fin de l'explosion et l'acouphène du cue 7 de la sc
 
 - **Faits avec ElevenLabs** (originaux bruts dans `files/elevenlabs/`, les autres prises sur la page ElevenLabs « La Paix de Bibi – voix ») : `toc-toc.wav`, `pas-course.mp3`, `coup-sec.wav`, `telephone.mp3`, `combat.mp3`, `electricite.mp3`, `explosion.mp3`, `musique-accueil.mp3`, `musique-finale.mp3`, `ala-3ahdi-ala-dini.mp3`, `s08-message-leila.jpg`, `s08-carte-trois-routes.jpg`, `s11-bataille.jpg`.
 - **Fabriqués exactement** (pas d'IA) : `blanc.png`, `s12-lumiere-froide.jpg`, `s10-5-un-jour-plus-tot.jpg`, `s00-titre.jpg`, `bip-faible.wav`, `bips-acceleres.wav` (les bips accélèrent pendant 2,45 s et s'arrêtent juste avant l'explosion, à +2,5 s).
-- `leve-palestina.mp3` : « Leve Palestina » (Kofia, remix), fourni par l'équipe, 3 min 38. Il est fort : il part à 70 %, à régler à la répétition.
+- `leve-palestina.mp3` : « Leve Palestina » (Kofia, remix), fourni par l'équipe, 3 min 38. Il est fort : il part à 50 %, à régler à la répétition.
 - ⚠ **`ala-3ahdi-ala-dini.mp3` n'est pas la vraie chanson** : c'est une marche de victoire originale (darbouka, chœur), en attendant. Déposer la vraie chanson sous ce même nom dans `show/media/sounds/` pour la remplacer.
 - Préparation : silence du début coupé (l'explosion tombe pile sur le flash), volumes harmonisés, boucles sans coupure pour `combat.mp3` (≈ 56 s), `telephone.mp3` (≈ 45 s) et `musique-accueil.mp3` (≈ 54 s). Les volumes se règlent encore à la répétition technique.
 
