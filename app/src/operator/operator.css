@@ -215,6 +215,15 @@ button.danger { background: var(--red); border-color: var(--red); color: #fff; }
   font-size: 12px;
   overflow: hidden;
 }
+#preview { position: relative; }
+#preview-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
 #encours-title { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; }
 #encours { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; }
 #encours li {

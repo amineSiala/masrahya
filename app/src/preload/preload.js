@@ -24,7 +24,7 @@ const SEND = new Set([
   // both
   'log',
 ]);
-const RECEIVE = new Set(['state', 'toast', 'quit:ask', 'out']);
+const RECEIVE = new Set(['state', 'toast', 'quit:ask', 'out', 'preview']);
 
 contextBridge.exposeInMainWorld('api', {
   send(channel, payload) {

@@ -49,7 +49,7 @@
     setText($('btn-output'), FR.projectorButton);
     $('btn-output').title = FR.projectorButtonTip;
     setText($('p-label'), FR.prochain);
-    setText($('preview-text'), FR.previewSoon);
+    $('preview').title = FR.previewTip;
     setText($('encours-title'), FR.enCours);
     setText($('btn-stop'), FR.stop);
     $('btn-stop').title = FR.stopTip;
@@ -146,6 +146,19 @@
   $('quit-yes').addEventListener('click', () => api.send('quit:confirm', {}));
   $('quit-no').addEventListener('click', () => ($('modal').hidden = true));
   api.on('quit:ask', () => ($('modal').hidden = false));
+
+  // ---- live preview of the Projecteur (main sends a small JPEG about 4×/s) ----------------
+  api.on('preview', ({ url }) => {
+    const img = $('preview-img');
+    if (url) {
+      img.src = url;
+      img.hidden = false;
+      setText($('preview-text'), '');
+    } else {
+      img.hidden = true;
+      setText($('preview-text'), FR.previewUnavailable);
+    }
+  });
 
   // ---- views ----------------------------------------------------------------------------
   function setView(view) {

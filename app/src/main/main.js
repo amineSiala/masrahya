@@ -99,6 +99,7 @@ async function start() {
   watchDisplays();
   watchShowFolder(showDir);
   setInterval(tick, 100);
+  setInterval(capturePreview, PREVIEW_MS);
 
   await writeMissingList(true);
   if (notice) setTimeout(() => toast('warn', notice), 1500);
@@ -209,6 +210,39 @@ function tick() {
     dirty = false;
     pushState();
   }
+}
+
+// ---- live preview: a small JPEG of the Projecteur, about 4×/s, while the Régie is visible ----
+
+const PREVIEW_MS = 250;
+const PREVIEW_WIDTH = 384;
+const preview = { busySince: 0, failed: false };
+
+function capturePreview() {
+  if (!regieReady || !outputReady) return;
+  if (!regie || regie.isDestroyed() || !regie.isVisible() || regie.isMinimized()) return;
+  if (!output || output.isDestroyed()) return;
+  const now = Date.now();
+  if (preview.busySince && now - preview.busySince < 2000) return; // a capture that never answers is given up after 2 s
+  preview.busySince = now;
+  const done = (payload) => {
+    if (preview.busySince !== now) return; // given up: a newer capture is running
+    preview.busySince = 0;
+    if (!payload.url && preview.failed) return; // tell the Régie once, not 4×/s
+    preview.failed = !payload.url;
+    if (regie && !regie.isDestroyed()) regie.webContents.send('preview', payload);
+  };
+  output.webContents
+    .capturePage()
+    .then((image) => {
+      if (image.isEmpty()) return done({ url: null });
+      const small = image.getSize().width > PREVIEW_WIDTH ? image.resize({ width: PREVIEW_WIDTH, quality: 'good' }) : image;
+      done({ url: `data:image/jpeg;base64,${small.toJPEG(60).toString('base64')}` });
+    })
+    .catch((err) => {
+      if (!preview.failed) log.warn(`preview capture: ${err.message}`);
+      done({ url: null });
+    });
 }
 
 function pushState() {

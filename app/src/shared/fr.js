@@ -70,7 +70,8 @@
     cueRef: (n) => `cue ${n}`,
     pendingIn: (sec) => `dans ${fmtSec(sec)}`,
     stopItemTip: 'Arrêter seulement cet élément',
-    previewSoon: 'aperçu du projecteur (étape M3)',
+    previewTip: 'Aperçu du projecteur',
+    previewUnavailable: 'aperçu indisponible',
 
     // Toasts
     where: (sceneLabel, cueNumber) =>
