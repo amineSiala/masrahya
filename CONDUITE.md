@@ -200,7 +200,7 @@ Image de scène : `s11-bataille.jpg` — ruines et fumée, très sombre. Les str
 | 3 | la cave | on lui couvre la tête d'un sac, changement de lumière | Arrêter gardés · 2 s · Image `s08-cave.jpg` · fondu 2 s · garder | script |
 | 4 | électricité 1 | Ezzedine : « Tu as coupé notre lumière. Tiens. » | Son `electricite.mp3` · 100 % | script |
 | 5 | électricité 2 | Om-Qassam : « Ça, c'est pour Layla. » | Son `electricite.mp3` · 100 % | script |
-| 6 | bip | Om-Qassam : « Sa famille, c'est nous. » (silence) | Son `bip-faible.wav` | script |
+| 6 | bip ×5 | Om-Qassam : « Sa famille, c'est nous. » (silence) | Son `s11-bip-5s.wav` (le bip faible, 1 fois par seconde pendant 5 s) | script |
 | 7 | EXPLOSION | Zev comprend et commence à rire (un rire triste, qui se casse) | Son `bips-acceleres.wav` · Image `blanc.png` · +2,5 s · fondu 0 s · Son `explosion.mp3` · +2,5 s · garder · Noir · +2,8 s · 1,5 s — option : Son `acouphene.mp3` · +3 s · garder | script |
 | 8 | Leila 1 | dans le noir, après l'explosion (quelques secondes de silence) | Noir · 0 s · Son `voix-leila-1.mp3` | script |
 | 9 | Leila 2 | fin de la 1re voix de Leila (« …J'arrive ! ») | Noir · 0 s · Son `talkie-gresillement.wav` · Son `voix-leila-2.mp3` · +1,5 s | script |
@@ -236,7 +236,7 @@ Avec l'option Continuer, la fin de l'explosion et l'acouphène du cue 7 de la sc
 **8 déc. 2026 : tout est prêt.** Plus aucun fichier ne manque (`show/fichiers-manquants.txt` est vide). D'où viennent les fichiers :
 
 - **Faits avec ElevenLabs** (originaux bruts dans `files/elevenlabs/`, les autres prises sur la page ElevenLabs « La Paix de Bibi – voix ») : `toc-toc.wav`, `pas-course.mp3`, `coup-sec.wav`, `telephone.mp3`, `combat.mp3`, `electricite.mp3`, `explosion.mp3`, `musique-accueil.mp3`, `musique-finale.mp3`, `ala-3ahdi-ala-dini.mp3`, `s08-message-leila.jpg`, `s08-carte-trois-routes.jpg`, `s11-bataille.jpg`.
-- **Fabriqués exactement** (pas d'IA) : `blanc.png`, `s12-lumiere-froide.jpg`, `s10-5-un-jour-plus-tot.jpg`, `s00-titre.jpg`, `s13-titre-fin.jpg`, `bip-faible.wav`, `bips-acceleres.wav` (les bips accélèrent pendant 2,45 s et s'arrêtent juste avant l'explosion, à +2,5 s).
+- **Fabriqués exactement** (pas d'IA) : `blanc.png`, `s12-lumiere-froide.jpg`, `s10-5-un-jour-plus-tot.jpg`, `s00-titre.jpg`, `s13-titre-fin.jpg`, `bip-faible.wav`, `s11-bip-5s.wav`, `bips-acceleres.wav` (les bips accélèrent pendant 2,45 s et s'arrêtent juste avant l'explosion, à +2,5 s).
 - `leve-palestina.mp3` : « Leve Palestina » (Kofia, remix), fourni par l'équipe, 3 min 38. Il est fort : il part à 50 %, à régler à la répétition.
 - ⚠ **`ala-3ahdi-ala-dini.mp3` n'est pas la vraie chanson** : c'est une marche de victoire originale (darbouka, chœur), en attendant. La scène 10 joue sa copie `s10-ala-3ahdi.wav` (baissée à 10 % pendant la chanson de l'équipe) : pour mettre la vraie chanson, il faut refaire cette copie à partir d'elle (demander à Claude Code).
 - `s10-falastine.wav` : la chanson de l'équipe pour la scène 10 (`files/scene 10/sounds/falastine_song.mp3`, 12,5 s). Elle est forte : elle part à 50 %.
@@ -284,7 +284,8 @@ Sources gratuites : freesound.org et pixabay.com/sound-effects. Tout télécharg
 | talkie-gresillement.wav | 5, 11 | script |
 | s10-ala-3ahdi.wav (fait à partir de ala-3ahdi-ala-dini.mp3), s10-falastine.wav | 10 | choisi |
 | telephone.mp3 | 10.5 | script |
-| bip-faible.wav | 10.5, 11 | script |
+| bip-faible.wav | 10.5 | script |
+| s11-bip-5s.wav | 11 | équipe |
 | combat.mp3 | 11 | script |
 | electricite.mp3 | 11 | script |
 | bips-acceleres.wav | 11 | script |
