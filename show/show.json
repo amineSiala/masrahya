@@ -760,13 +760,13 @@
         },
         {
           "id": "cu-11-6",
-          "note": "bip",
+          "note": "bip ×5",
           "trigger": "Om-Qassam : « Sa famille, c'est nous. » (silence)",
           "actions": [
             {
               "id": "ac-11-6a",
               "type": "sound",
-              "file": "media/sounds/bip-faible.wav",
+              "file": "media/sounds/s11-bip-5s.wav",
               "delaySec": 0,
               "volume": 1,
               "fadeInSec": 0,
