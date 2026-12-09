@@ -220,12 +220,12 @@ Image de scène : **aucune** (noir), pour « Un long silence dans le noir. »
 |---|---|---|---|---|
 | 1 | lumière froide | après le long silence (≈ 5–8 s) | Image `s12-lumiere-froide.jpg` (bleu-gris, sombre) · fondu 8 s · garder | script |
 | 2 | musique triste | Leila : « Maman ! Papa ! » (elle voit ses parents par terre, elle va pleurer) | Son `musique-finale.mp3` · fondu 4 s · garder · 70 % · Image `s11-bataille.jpg` (les ruines de la scène 11) · fondu 4 s · garder | choisi |
-| 3 | slogan + discours | Leila se relève, au centre : « Ils peuvent prendre nos maisons… » | Arrêter gardés : seulement la musique triste · 5 s · Son `s13-abou-oubaida.wav` (discours, 1 min 51) · 100 % | choisi |
+| 3 | slogan + discours | Leila se relève, au centre : « Ils peuvent prendre nos maisons… » | Arrêter gardés : seulement la musique triste · 5 s · Son `s13-abou-oubaida.wav` (discours, ≈ 11 s) · 100 % | choisi |
 | 4 | chanson + noir | Leila, face au public : « Vive la Palestine » | Son `leve-palestina.mp3` (« Leve Palestina ») · garder · 50 % · Noir · 2 s | choisi |
 | 5 | saluts | les comédiens reviennent saluer (la chanson continue) | Image `s13-titre-fin.jpg` (« La Paix de Bibi » + « Le sacrifice au sein d’un monde d’hypocrisie ») · fondu 2 s | choisi |
 
-- Scène 13, voulu par l'équipe (8 déc.) : la musique triste accompagne Leila qui pleure sur ses parents. Avec elle, les ruines de la scène 11 remplacent la lumière froide (fondu 4 s). Quand Leila se relève, la musique s'efface en 5 s et le discours d'Abou Obeida part (1 min 51). Les ruines restent jusqu'au noir. Sur « Vive la Palestine », la chanson part et le projecteur passe au noir ; la chanson continue pendant les saluts, jusqu'à STOP. Si le discours joue encore, il s'efface en 1 s.
-- `s13-abou-oubaida.wav` : extrait de `files/scene 13/sounds/abou_oubaida.mp3`, de 19:46 à 21:37 (coupé dans les silences, à 19:46,30 et 21:37,48), mis au niveau des autres voix.
+- Scène 13, voulu par l'équipe (8 déc.) : la musique triste accompagne Leila qui pleure sur ses parents. Avec elle, les ruines de la scène 11 remplacent la lumière froide (fondu 4 s). Quand Leila se relève, la musique s'efface en 5 s et le discours d'Abou Obeida part (≈ 11 s). Les ruines restent jusqu'au noir. Sur « Vive la Palestine », la chanson part et le projecteur passe au noir ; la chanson continue pendant les saluts, jusqu'à STOP. Si le discours joue encore, il s'efface en 1 s.
+- `s13-abou-oubaida.wav` : extrait de `files/scene 13/sounds/abou_oubaida.mp3`, les 10,7 premières secondes à partir de 19:46 (coupé à la première longue pause, fondu de 0,5 s), mis au niveau des autres voix. Raccourci le 9 déc. (avant : 1 min 51).
 
 Avec l'option Continuer, la fin de l'explosion et l'acouphène du cue 7 de la scène 11 (s'il est utilisé) continue dans le silence.
 

@@ -317,6 +317,10 @@ masrahiya/
 
 - Cue 6 (« Sa famille, c'est nous. ») plays `s11-bip-5s.wav`: the faint beep of `bip-faible.wav` once a second for 5 s (5 beeps), so the actors have time for « C'est quoi, ça ? » and Zev looking at his jacket. Scene 10.5 keeps the single beep. The beeps are not kept: cue 7 cuts them if it is clicked sooner.
 
+### Scene 13 speech shortened (9 Dec 2026)
+
+- `s13-abou-oubaida.wav` is now only the first 10.7 s of the excerpt (from 19:46 of the team's file), cut at its first long pause (1.3 s, at 10.4 s) with a 0.5 s fade-out. The full 1:51 excerpt is in git history and can be rebuilt from `files/scene 13/sounds/abou_oubaida.mp3`.
+
 ## 14. Open points
 
 - **Who runs the Régie during performances?** (Amine is on stage.)
